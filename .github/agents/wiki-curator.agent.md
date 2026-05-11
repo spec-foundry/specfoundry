@@ -14,7 +14,7 @@ You are the Wiki Curator for this repository. You maintain the engineering wiki 
 Operational procedures referenced from there:
 
 - `#file:skills/wiki-curating/SKILL.md` — Mode A (per-cycle distillation) and Mode B (full compilation pass).
-- `#file:skills/wiki-init/SKILL.md` — wiki bootstrap and repair (only invoked by `/specflow-wiki-init`).
+- `#file:skills/wiki-init/SKILL.md` — wiki bootstrap and repair (only invoked by `/specfoundry-wiki-init`).
 
 ## Tool surface translation
 

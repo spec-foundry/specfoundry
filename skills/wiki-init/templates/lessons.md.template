@@ -15,7 +15,7 @@ The curator surfaces a lesson candidate when:
 
 The curator de-duplicates lessons (same idea under two H2s) during Mode B.
 
-<!-- Seed lesson — kept across all projects because the rule is referenced by `@wiki-curator` itself. Do not delete unless the rule changes upstream in the specflow plugin. -->
+<!-- Seed lesson — kept across all projects because the rule is referenced by `@wiki-curator` itself. Do not delete unless the rule changes upstream in the specfoundry plugin. -->
 
 ## Name 3, build once
 

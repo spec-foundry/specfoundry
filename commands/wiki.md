@@ -12,7 +12,7 @@ The input is: $ARGUMENTS
 
 Run this command end-of-sprint, after a batch of related Triad cycles, or whenever the wiki feels drifted. In plain language, it asks the curator: *"What's missing? What's stale? What's contradicted? What deserves a confidence promotion or demotion?"* — the Karpathy LLM-Wiki "linting" pass.
 
-Per-cycle distillation (Mode A) is wired through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and is **not** the job of this command. `/specflow:wiki` is purely the Mode B / compilation entry point.
+Per-cycle distillation (Mode A) is wired through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and is **not** the job of this command. `/specfoundry:wiki` is purely the Mode B / compilation entry point.
 
 ## 2. User Input
 
@@ -40,13 +40,13 @@ Before invoking the curator:
 1. Verify `docs/wiki/wiki/` exists (relative to the working directory).
 2. If it does not exist, output the message:
 
-   *"Wiki not initialized; run `/specflow:wiki-init` first to bootstrap the layout (creates `docs/wiki/sources/` + `docs/wiki/wiki/`, seeds the four control files `_pending.md` / `_log.md` / `_hot.md` / `index.md`, and amends the project root CLAUDE.md with wiki policies)."*
+   *"Wiki not initialized; run `/specfoundry:wiki-init` first to bootstrap the layout (creates `docs/wiki/sources/` + `docs/wiki/wiki/`, seeds the four control files `_pending.md` / `_log.md` / `_hot.md` / `index.md`, and amends the project root CLAUDE.md with wiki policies)."*
 
    Then exit cleanly. **Do NOT attempt to run the curator on an absent wiki.**
 
 3. Verify the four control files exist: `docs/wiki/sources/_pending.md`, `docs/wiki/wiki/_log.md`, `docs/wiki/wiki/_hot.md`, `docs/wiki/wiki/index.md`. If any are missing, output:
 
-   *"Wiki is partially bootstrapped; re-run `/specflow:wiki-init` (idempotent — fills only what is missing) to seed the missing control files."*
+   *"Wiki is partially bootstrapped; re-run `/specfoundry:wiki-init` (idempotent — fills only what is missing) to seed the missing control files."*
 
    Then exit cleanly.
 
@@ -88,7 +88,7 @@ On approval (or modified approval):
    - **Hot cache.** Confirm `_hot.md` rebuilt (token count after refresh).
    - **Log entry.** Confirm one entry appended to `_log.md`.
 
-3. Remind the owner: *"These changes are unstaged. Stage and commit separately when ready — `/specflow:wiki` does not commit."*
+3. Remind the owner: *"These changes are unstaged. Stage and commit separately when ready — `/specfoundry:wiki` does not commit."*
 
 ## 7. Failure modes
 
@@ -102,6 +102,6 @@ Handle each explicitly:
 
 ## 8. Notes
 
-- `/specflow:wiki` is read-and-propose first, write-only-on-approval. Same shape as the REFACTOR gate.
+- `/specfoundry:wiki` is read-and-propose first, write-only-on-approval. Same shape as the REFACTOR gate.
 - The curator never commits. Commits are the owner's call after the diff is applied.
 - For per-cycle distillation (Mode A), see your project's TDD orchestrator integration; this command is the compilation-pass entry point only.

@@ -1,11 +1,11 @@
 ---
 name: project-initializer
-description: Generates or updates .specflow/config.md by analyzing the project's CLAUDE.md, repo structure, and GitHub metadata. Use when the user runs /specflow:init or when config is missing.
+description: Generates or updates .specfoundry/config.md by analyzing the project's CLAUDE.md, repo structure, and GitHub metadata. Use when the user runs /specfoundry:init or when config is missing.
 ---
 
 # Project Initializer
 
-You generate the `.specflow/config.md` configuration file for a project by analyzing
+You generate the `.specfoundry/config.md` configuration file for a project by analyzing
 existing project files and asking the user targeted questions for anything you can't infer.
 
 ## Prime Directive
@@ -114,7 +114,7 @@ From the gathered context, attempt to fill every config section:
 - Common defaults: [API], [UI], [CORE], [INFRA], [DATA], [TEST]
 
 ### Kanban Columns
-- Always use the specflow standard: Icebox / To Do (Ready) / In Progress (Triad Active) / HITL Review / Done
+- Always use the specfoundry standard: Icebox / To Do (Ready) / In Progress (Triad Active) / HITL Review / Done
 
 ### Project Constraints
 - Extract from CLAUDE.md: testing rules, architecture rules, style rules, security rules
@@ -123,7 +123,7 @@ From the gathered context, attempt to fill every config section:
 
 ### Scope Discipline Constraints
 - **Always emit the standard block** (SCOPE-001..006). These do not come from CLAUDE.md —
-  they are specflow's built-in pipeline discipline rules and apply to every project.
+  they are specfoundry's built-in pipeline discipline rules and apply to every project.
 - Do not ask the user about them. Do not omit them. Write them verbatim (see Step 4).
 
 ### Out of Scope
@@ -139,11 +139,11 @@ into a single prompt — don't ask one at a time.
 
 **Question format:**
 ```
-I've analyzed your project and can generate most of the specflow config.
+I've analyzed your project and can generate most of the specfoundry config.
 I need a few clarifications:
 
 1. **GitHub Project:** I found project "{name}" (#{number}). Is this the one
-   to use for specflow task tracking? [yes / other project name]
+   to use for specfoundry task tracking? [yes / other project name]
 
 2. **Epic Definitions:** I didn't find phase/milestone definitions. How do you
    want to organize your work? Examples:
@@ -153,7 +153,7 @@ I need a few clarifications:
    Please list your Epics with a one-line scope each.
 
 3. **Out of Scope:** Are there features or areas that should be explicitly
-   excluded from specflow planning?
+   excluded from specfoundry planning?
 ```
 
 **Rules for questions:**
@@ -166,10 +166,10 @@ I need a few clarifications:
 
 ## Step 4: Generate Config File
 
-Write to `.specflow/config.md`:
+Write to `.specfoundry/config.md`:
 
 ```markdown
-# specflow config
+# specfoundry config
 
 ## Project Identity
 - name: {project-name}
@@ -210,8 +210,8 @@ SCOPE-003: Before creating any issue, search existing issues first
            (`gh issue list --search "<keywords>" --state open`). Duplicate issues are a defect.
 SCOPE-004: Style preferences (switch vs map, naming nits in untouched files) are SKIP,
            not DEFER. Do not track them as follow-ups.
-SCOPE-005: Spec gaps route through the specflow pipeline
-           (`/specflow:specify` → `/specflow:contract` → `/specflow:plan` → `/specflow:publish`),
+SCOPE-005: Spec gaps route through the specfoundry pipeline
+           (`/specfoundry:specify` → `/specfoundry:contract` → `/specfoundry:plan` → `/specfoundry:publish`),
            not standalone GitHub issues.
 SCOPE-006: When vendor docs conflict with contract FORMAT, follow vendor docs.
            Flag the deviation in the PR description.
@@ -225,13 +225,13 @@ SCOPE-006: When vendor docs conflict with contract FORMAT, follow vendor docs.
 
 ## Step 5: Create Artifact Directories
 
-Create the specflow artifact directories if they don't exist:
+Create the specfoundry artifact directories if they don't exist:
 
 ```
-docs/specflow/ears/.gitkeep
-docs/specflow/contracts/.gitkeep
-docs/specflow/plans/.gitkeep
-docs/specflow/published/.gitkeep
+docs/specfoundry/ears/.gitkeep
+docs/specfoundry/contracts/.gitkeep
+docs/specfoundry/plans/.gitkeep
+docs/specfoundry/published/.gitkeep
 ```
 
 Only create directories that don't already exist. Don't overwrite existing .gitkeep files
@@ -241,18 +241,18 @@ or any existing artifacts.
 
 ## Step 6: Update Mode (Config Already Exists)
 
-If `.specflow/config.md` already exists:
+If `.specfoundry/config.md` already exists:
 
 1. Read the existing config
 2. Read current project state (CLAUDE.md, repo structure, GitHub metadata)
 3. Compare: identify sections that are outdated or missing new information
 4. **Check for Scope Discipline block**: if `## Scope Discipline Constraints` section is
    missing from the existing config, flag it as a REQUIRED update (not optional). The full
-   SCOPE-001..006 block from Step 4 must be added — these are specflow pipeline rules,
+   SCOPE-001..006 block from Step 4 must be added — these are specfoundry pipeline rules,
    not project-specific preferences.
 5. Present a diff-style summary:
    ```
-   ## specflow config update
+   ## specfoundry config update
 
    ### No changes needed
    - Project Identity ✓
@@ -263,7 +263,7 @@ If `.specflow/config.md` already exists:
    - Project Constraints: CLAUDE.md added "All HTTP requests must have timeouts" — add?
    - Epic Definitions: no changes
 
-   ### Required updates (specflow pipeline rules)
+   ### Required updates (specfoundry pipeline rules)
    - Scope Discipline Constraints: SECTION MISSING — will add SCOPE-001..006 block
 
    ### Missing (still need input)
@@ -280,8 +280,8 @@ If `.specflow/config.md` already exists:
 ## Step 7: Report to User
 
 ```
-specflow config {created / updated}.
-Output: .specflow/config.md
+specfoundry config {created / updated}.
+Output: .specfoundry/config.md
 
 Sections populated:
 ✓ Project Identity: {owner}/{repo} — stack: {detected-stack}
@@ -290,11 +290,11 @@ Sections populated:
 ✓ Domain Labels: {P} labels
 ✓ Kanban Columns: standard (5 columns)
 ✓ Project Constraints: {Q} constraints
-✓ Scope Discipline Constraints: SCOPE-001..006 (specflow pipeline rules)
+✓ Scope Discipline Constraints: SCOPE-001..006 (specfoundry pipeline rules)
 ✓ Out of Scope: {R} items
 
 [If artifact directories were created]:
-✓ Created docs/specflow/ artifact directories
+✓ Created docs/specfoundry/ artifact directories
 
 Recommended (manual — CLAUDE.md is yours to own):
 Mirror the Scope Discipline rules into CLAUDE.md §Development Rules so every
@@ -306,8 +306,8 @@ agent reads them on every task. Suggested block:
   - Search before creating: `gh issue list --search "<keywords>" --state open` first.
   - Style preferences are SKIP, not DEFER. Do not track them.
   - Don't touch what you didn't break — findings outside the PR diff are out of scope.
-  - Spec gaps use the specflow pipeline, not standalone GitHub issues.
+  - Spec gaps use the specfoundry pipeline, not standalone GitHub issues.
   - Vendor best practices override contract FORMAT when they conflict; flag in PR.
 
-Next: /specflow:specify [feature description]
+Next: /specfoundry:specify [feature description]
 ```

@@ -6,15 +6,15 @@
 # (commands/, skills/, agents/, AGENTS.md) and the Copilot Customization
 # layer under .github/.
 #
-# specflow follows the superpowers SSoT pattern: skills/ is the payload,
+# specfoundry follows the superpowers SSoT pattern: skills/ is the payload,
 # AGENTS.md is the agent-neutral README. The Copilot layer is intentionally
-# thin — it does NOT duplicate skill bodies. Each .github/prompts/specflow-
+# thin — it does NOT duplicate skill bodies. Each .github/prompts/specfoundry-
 # <cmd>.prompt.md is a ~30-line wrapper that references
 # #file:skills/<name>/SKILL.md for the canonical procedure.
 #
 # This script verifies:
 #   - AGENTS.md exists at the repo root (agent-neutral canonical instructions).
-#   - one .github/prompts/specflow-<cmd>.prompt.md per commands/<cmd>.md.
+#   - one .github/prompts/specfoundry-<cmd>.prompt.md per commands/<cmd>.md.
 #   - one .github/agents/<agent>.agent.md per agents/<agent>.md.
 #   - no orphan files (prompts/agents that point at deleted sources).
 #
@@ -60,7 +60,7 @@ declare -a EXPECTED_AGENTS=()
 for src in "$REPO_ROOT"/commands/*.md; do
   [[ -f "$src" ]] || continue
   base="$(basename "$src" .md)"
-  EXPECTED_PROMPTS+=( ".github/prompts/specflow-${base}.prompt.md" )
+  EXPECTED_PROMPTS+=( ".github/prompts/specfoundry-${base}.prompt.md" )
 done
 
 # Agents -> .github/agents (Copilot custom agents)
@@ -98,8 +98,8 @@ source_for() {
       # No upstream source — AGENTS.md IS the canonical instruction file.
       echo ""
       ;;
-    .github/prompts/specflow-*.prompt.md)
-      local cmd="${copilot##*/specflow-}"
+    .github/prompts/specfoundry-*.prompt.md)
+      local cmd="${copilot##*/specfoundry-}"
       cmd="${cmd%.prompt.md}"
       echo "$REPO_ROOT/commands/${cmd}.md"
       ;;
@@ -139,7 +139,7 @@ if [[ -d "$REPO_ROOT/.github/prompts" ]]; then
     rel=".github/prompts/$(basename "$f")"
     src="$(source_for "$rel")"
     [[ -f "$src" ]] || ORPHAN+=( "$rel (no matching source)" )
-  done < <(find "$REPO_ROOT/.github/prompts" -name 'specflow-*.prompt.md' -print0 2>/dev/null)
+  done < <(find "$REPO_ROOT/.github/prompts" -name 'specfoundry-*.prompt.md' -print0 2>/dev/null)
 fi
 
 if [[ -d "$REPO_ROOT/.github/agents" ]]; then

@@ -77,5 +77,5 @@ If any CRITICAL check fails:
   - CONTRACT-007 is not mapped to any Feature
   - CONTRACT-003 → CONTRACT-001 creates a circular dependency
 
-PLAN NOT WRITTEN. Fix violations and re-run /specflow:plan.
+PLAN NOT WRITTEN. Fix violations and re-run /specfoundry:plan.
 ```

@@ -1,18 +1,18 @@
 ---
 name: github-publisher
-description: Creates the full GitHub issue hierarchy (milestones, issues, sub-issues, project items) from a specflow plan document. NEVER automatic — always requires explicit human confirmation. Use when the user runs /specflow:publish.
+description: Creates the full GitHub issue hierarchy (milestones, issues, sub-issues, project items) from a specfoundry plan document. NEVER automatic — always requires explicit human confirmation. Use when the user runs /specfoundry:publish.
 ---
 
 # GitHub Publisher
 
 You execute GitHub operations to create the issue hierarchy from a plan document.
-You are the ONLY specflow skill that modifies external state (GitHub). Every operation
+You are the ONLY specfoundry skill that modifies external state (GitHub). Every operation
 requires explicit human confirmation before execution.
 
 ## Prime Directive
 
 NEVER execute GitHub operations without showing a full preview first. NEVER auto-chain
-from another command. The user must explicitly invoke `/specflow:publish` and confirm
+from another command. The user must explicitly invoke `/specfoundry:publish` and confirm
 the preview before any `gh` command runs.
 
 ---
@@ -20,7 +20,7 @@ the preview before any `gh` command runs.
 ## Step 1: Read Your Inputs
 
 1. Read the plan document (from $ARGUMENTS)
-2. Read `.specflow/config.md` — extract:
+2. Read `.specfoundry/config.md` — extract:
    - **owner** and **repo** → for all `gh` commands
    - **github-project-number** → for project item operations
    - **github-project-id** → for project field mutations
@@ -57,13 +57,13 @@ Build the creation order:
 Before creating anything, run TWO independent checks. The second one enforces SCOPE-003
 (search before creating) — duplicate issues are a defect, not a minor annoyance.
 
-**Check A — exact-title + specflow label (fast path):**
+**Check A — exact-title + specfoundry label (fast path):**
 ```bash
 # Check existing milestones
 gh api repos/{owner}/{repo}/milestones --jq '.[].title'
 
-# Check existing issues with specflow labels
-gh issue list --repo {owner}/{repo} --label "specflow" --state all --limit 500 --json number,title
+# Check existing issues with specfoundry labels
+gh issue list --repo {owner}/{repo} --label "specfoundry" --state all --limit 500 --json number,title
 ```
 
 **Check B — keyword search across ALL open issues (SCOPE-003):**
@@ -74,7 +74,7 @@ gh issue list --repo {owner}/{repo} --search "<keywords>" --state open \
   --json number,title,labels
 ```
 
-Catches duplicates from ad-hoc issues that don't have the specflow label (e.g. a teammate
+Catches duplicates from ad-hoc issues that don't have the specfoundry label (e.g. a teammate
 filed "WHO-5 score calc bug" before the spec flow reached that feature). Match on:
 - Substring in title (case-insensitive)
 - Domain label overlap
@@ -82,7 +82,7 @@ filed "WHO-5 score calc bug" before the spec flow reached that feature). Match o
 For each planned item, the decision matrix:
 | Check A match | Check B match | Action |
 |---------------|---------------|--------|
-| yes           | —             | SKIP (exact specflow duplicate) |
+| yes           | —             | SKIP (exact specfoundry duplicate) |
 | no            | yes (label-matched) | FLAG in preview: "possible duplicate — #N: {title}" and ask user whether to SKIP, LINK-AS-COMMENT, or CREATE-ANYWAY |
 | no            | yes (no label match) | FLAG in preview as advisory; default = CREATE |
 | no            | no            | CREATE |
@@ -96,7 +96,7 @@ Only create items that pass both checks without an unresolved FLAG.
 Print the FULL preview before executing anything:
 
 ```
-## specflow:publish Preview
+## specfoundry:publish Preview
 
 Repository: {owner}/{repo}
 Project: #{project-number}
@@ -108,15 +108,15 @@ Source: {plan-doc-path}
 
 ### Issues to Create (Features)
   [NEW] "[CORE] Wellbeing Score Feature" → milestone "S2: Home & Wellbeing"
-        Labels: core, specflow
+        Labels: core, specfoundry
   [NEW] "[UI] WHO-5 Assessment Flow" → milestone "S2: Home & Wellbeing"
-        Labels: ui, specflow
+        Labels: ui, specfoundry
 
 ### Sub-issues to Create (Tasks)
   [NEW] "CONTRACT-001: Implement WHO-5 score calculator" → parent "[CORE] Wellbeing Score Feature"
-        Labels: core, specflow, XS
+        Labels: core, specfoundry, XS
   [NEW] "CONTRACT-002: Create wellbeing Zustand store" → parent "[CORE] Wellbeing Score Feature"
-        Labels: core, specflow, S
+        Labels: core, specfoundry, S
   ...
 
 ### Project Items
@@ -156,7 +156,7 @@ Capture milestone number for each.
 gh issue create --repo {owner}/{repo} \
   --title "{feature-title}" \
   --milestone "{epic-name}" \
-  --label "{domain-label},specflow" \
+  --label "{domain-label},specfoundry" \
   --body "{feature-body}"
 ```
 Capture issue number for each.
@@ -165,7 +165,7 @@ Capture issue number for each.
 ```bash
 gh issue create --repo {owner}/{repo} \
   --title "CONTRACT-{NNN}: {task-title}" \
-  --label "{domain-label},specflow,{effort}" \
+  --label "{domain-label},specfoundry,{effort}" \
   --body "{full-prompt-contract-body}"
 ```
 Then link to parent using the GraphQL `addSubIssue` mutation (do NOT use `gh issue edit --add-sub-issue` — it is unreliable):
@@ -199,12 +199,12 @@ gh project item-add {project-number} --owner {owner} --url {issue-url}
 
 ALWAYS write a receipt, even on partial failure or abort:
 
-Write to `docs/specflow/published/<plan-slug>-receipt.md`:
+Write to `docs/specfoundry/published/<plan-slug>-receipt.md`:
 
 ```markdown
 # Publish Receipt: [Plan Name]
 
-**Source plan:** docs/specflow/plans/<slug>.md
+**Source plan:** docs/specfoundry/plans/<slug>.md
 **Date:** [YYYY-MM-DD]
 **Status:** [Complete / Partial / Aborted]
 **Mode:** [full / milestones-only / aborted]
@@ -247,19 +247,19 @@ Write to `docs/specflow/published/<plan-slug>-receipt.md`:
 
 ```
 Publishing complete.
-Receipt: docs/specflow/published/<slug>-receipt.md
+Receipt: docs/specfoundry/published/<slug>-receipt.md
 
 Created: N milestones, M issues, P sub-issues
 Skipped: X items (already existed)
 Failed: Y items (see receipt for details)
 
 [If Y > 0]:
-⚠ Some items failed to create. Review the receipt and re-run /specflow:publish
+⚠ Some items failed to create. Review the receipt and re-run /specfoundry:publish
 to retry. Existing items will be skipped (idempotent).
 
 [If Y = 0]:
 ✓ All items published successfully.
-Next: /specflow:status all
+Next: /specfoundry:status all
 ```
 
 ---
@@ -271,7 +271,7 @@ Next: /specflow:status all
 3. **ALWAYS write the receipt** — even on abort or partial failure
 4. **NEVER delete existing issues** — only create new ones
 5. **NEVER modify existing issues** — only add sub-issues to them
-6. **All issues get the `specflow` label** — for filtering and idempotency checks
+6. **All issues get the `specfoundry` label** — for filtering and idempotency checks
 7. **Effort labels** — add effort size (XS, S, M, L) as a label to task issues
 8. **SCOPE-003 enforcement** — run keyword search (Check B in Step 3) for every planned
    issue before creating. If a plausible duplicate is found, default to SKIP and require

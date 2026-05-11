@@ -65,7 +65,7 @@ Use "shall not" only for permanent prohibitions: "The system shall not store pla
 
 **Bad:** "The app should eventually support dark mode."
 **Problem:** "Should" and "eventually" signal a wish, not a requirement.
-**Fix:** Either it is in scope (write a real REQ-###) or it is out of scope (add to `.specflow/config.md` under `Out of Scope`). There is no middle ground.
+**Fix:** Either it is in scope (write a real REQ-###) or it is out of scope (add to `.specfoundry/config.md` under `Out of Scope`). There is no middle ground.
 
 ---
 

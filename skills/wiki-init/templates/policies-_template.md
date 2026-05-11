@@ -36,7 +36,7 @@ Why this policy exists. Link to the regulatory document, contractual clause, or 
 How the policy is enforced — runtime checks, review-gate checks, manual audits, or hybrid. Link to the file(s) that implement enforcement.
 
 - **Runtime checks** — `path/to/enforcement.ts:NN`.
-- **Review gates** — name the PR-review checklist or specflow contract section that enforces it.
+- **Review gates** — name the PR-review checklist or specfoundry contract section that enforces it.
 - **Audit cadence** — how often manual / external audits verify the policy.
 
 ## Exceptions

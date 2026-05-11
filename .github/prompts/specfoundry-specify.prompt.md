@@ -1,10 +1,10 @@
 ---
 agent: agent
-description: "Transform a feature description or spec section into EARS requirements. Writes output to docs/specflow/ears/"
+description: "Transform a feature description or spec section into EARS requirements. Writes output to docs/specfoundry/ears/"
 tools: ['search/codebase', 'edit/editFiles']
 ---
 
-# /specflow-specify
+# /specfoundry-specify
 
 Transform a free-form feature description or spec section into unambiguous EARS requirements.
 
@@ -12,12 +12,12 @@ Transform a free-form feature description or spec section into unambiguous EARS 
 
 ## Preconditions
 
-1. Check `.specflow/config.md` via `#search/codebase`. If present, read it and announce *"Loaded [project name] config"*. If missing, warn: *"⚠ No `.specflow/config.md` found. Output will lack project-specific constraints. Run `/specflow-init` first."* Continue anyway.
+1. Check `.specfoundry/config.md` via `#search/codebase`. If present, read it and announce *"Loaded [project name] config"*. If missing, warn: *"⚠ No `.specfoundry/config.md` found. Output will lack project-specific constraints. Run `/specfoundry-init` first."* Continue anyway.
 2. If the input is empty, ask: *"What feature or spec section should I formalize into EARS requirements? Provide a description or a file path."*
 
 ## Procedure
 
-**Canonical procedure: `#file:skills/ears-engineer/SKILL.md`.** Read it and follow it exactly. Use the input as the feature source; write the output to `docs/specflow/ears/<feature-slug>.md`.
+**Canonical procedure: `#file:skills/ears-engineer/SKILL.md`.** Read it and follow it exactly. Use the input as the feature source; write the output to `docs/specfoundry/ears/<feature-slug>.md`.
 
 Translate Claude tool references in the skill body to Copilot equivalents per the table in `#file:AGENTS.md` (§ Tool surface translation).
 

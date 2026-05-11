@@ -1,7 +1,7 @@
 # GitHub Hierarchy Templates
 
 These templates define the exact markdown format for each hierarchy level in the plan document.
-The `specflow:github-publisher` parses these sections to create GitHub artifacts.
+The `specfoundry:github-publisher` parses these sections to create GitHub artifacts.
 
 ---
 

@@ -4,16 +4,16 @@ argument-hint: "Epic name, 'all', 'unblock', or 'move [issue] [column]' (e.g. 'S
 allowed-tools: ["Read", "Bash", "Skill"]
 ---
 
-Load the `specflow:kanban` skill and run the appropriate mode based on input.
+Load the `specfoundry:kanban` skill and run the appropriate mode based on input.
 
 The input is: $ARGUMENTS
 
 Before running:
-1. Check if `.specflow/config.md` exists in the working directory.
+1. Check if `.specfoundry/config.md` exists in the working directory.
    - If it exists: read it and tell the user "Loaded [project name] config".
-   - If it does not exist: STOP — "⚠ Cannot query status without .specflow/config.md.
+   - If it does not exist: STOP — "⚠ Cannot query status without .specfoundry/config.md.
      The kanban manager needs owner, repo, and project-number.
-     Run `/specflow:init` to generate config from your project."
+     Run `/specfoundry:init` to generate config from your project."
 
 2. Verify gh CLI is authenticated:
    - Run `gh auth status`
@@ -33,4 +33,4 @@ Before running:
    **Mode: Unblock Report**
    - If $ARGUMENTS is "unblock": show which tasks just became unblocked
 
-Then load and follow the `specflow:kanban` skill with the determined mode.
+Then load and follow the `specfoundry:kanban` skill with the determined mode.

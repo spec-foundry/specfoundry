@@ -7,7 +7,7 @@ The kanban status report follows this exact format. Sections with zero items are
 ## Full Report (all Epics)
 
 ```markdown
-## specflow Status Report — YYYY-MM-DD
+## specfoundry Status Report — YYYY-MM-DD
 
 ### Progress by Epic
 
@@ -47,7 +47,7 @@ The kanban status report follows this exact format. Sections with zero items are
 | 49 | [CORE] | Zustand wellbeing store | S |
 | 55 | [API] | Score history endpoint | S |
 
-**Suggested next:** Pick the top item or use `/specflow:implement {number}`.
+**Suggested next:** Pick the top item or use `/specfoundry:implement {number}`.
 
 ---
 
@@ -72,10 +72,10 @@ The kanban status report follows this exact format. Sections with zero items are
 
 ## Single Epic Report
 
-When filtering by Epic (e.g., `/specflow:status S2`):
+When filtering by Epic (e.g., `/specfoundry:status S2`):
 
 ```markdown
-## specflow Status: S2 — Core Screens — YYYY-MM-DD
+## specfoundry Status: S2 — Core Screens — YYYY-MM-DD
 
 Progress: ██░░░░░░░░ 20%  (3/14 Done)
 
@@ -161,7 +161,7 @@ Allowed transitions from {current-column}: {list of valid targets}
 
 ### Suggested Moves
 ```bash
-/specflow:status move 51 "To Do (Ready)"
-/specflow:status move 58 "To Do (Ready)"
+/specfoundry:status move 51 "To Do (Ready)"
+/specfoundry:status move 58 "To Do (Ready)"
 ```
 ```

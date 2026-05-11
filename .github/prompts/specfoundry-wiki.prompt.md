@@ -4,7 +4,7 @@ description: "Run @wiki-curator in full compilation mode (Mode B) against docs/w
 tools: ['search/codebase', 'edit/editFiles', 'search/changes']
 ---
 
-# /specflow-wiki
+# /specfoundry-wiki
 
 Full compilation pass (Mode B) over `docs/wiki/wiki/` — produces a diff proposal for owner approval; never writes silently.
 
@@ -12,7 +12,7 @@ Full compilation pass (Mode B) over `docs/wiki/wiki/` — produces a diff propos
 
 ## Preconditions
 
-1. Confirm `docs/wiki/wiki/` exists. If not, STOP — *"⚠ Wiki not initialized. Run `/specflow-wiki-init` first."*
+1. Confirm `docs/wiki/wiki/` exists. If not, STOP — *"⚠ Wiki not initialized. Run `/specfoundry-wiki-init` first."*
 2. Switch to the **wiki-curator** custom agent (`.github/agents/wiki-curator.agent.md`) before starting. If you cannot switch, surface the boundary rules from `#file:agents/wiki-curator.md` and `#file:skills/wiki-curating/SKILL.md` explicitly before any action.
 
 ## Procedure

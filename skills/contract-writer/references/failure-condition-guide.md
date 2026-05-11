@@ -52,7 +52,7 @@ Every contract must end with:
 - [ ] Test coverage below [threshold]% (project config)
 ```
 
-The threshold comes from `.specflow/config.md` → `## Project Constraints`.
+The threshold comes from `.specfoundry/config.md` → `## Project Constraints`.
 
 ---
 

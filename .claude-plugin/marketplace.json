@@ -1,13 +1,13 @@
 {
   "$schema": "https://code.claude.com/schemas/marketplace.json",
-  "name": "specflow",
+  "name": "specfoundry",
   "owner": {
     "name": "batidiane",
-    "url": "https://github.com/batidiane/specflow"
+    "url": "https://github.com/spec-foundry/specfoundry"
   },
   "plugins": [
     {
-      "name": "specflow",
+      "name": "specfoundry",
       "source": "./",
       "description": "Specification-Driven Development toolkit: EARS requirements, Prompt Contracts, GitHub Projects management"
     }

@@ -7,7 +7,7 @@ description: Provides the procedures the @wiki-curator agent follows to maintain
 
 The engineering wiki lives under `docs/wiki/` and is the LLM-curated second brain. This skill codifies the procedures the `@wiki-curator` agent (and any human contributor) follows when maintaining it. Format consistency outranks stylistic novelty: imitate the per-category templates (and any seed exemplars the project has shipped) rather than inventing new shapes.
 
-The per-category templates seeded by `/specflow:wiki-init` are the canonical format reference:
+The per-category templates seeded by `/specfoundry:wiki-init` are the canonical format reference:
 
 - `docs/wiki/wiki/decisions/_template.md`
 - `docs/wiki/wiki/domains/_template.md`
@@ -30,9 +30,9 @@ When the project ships hand-written seed exemplars in any category (e.g., a poli
 
 1. The cycle report under `docs/wiki/sources/cycles/` — for the immediate context and the alternatives discussed at the gate.
 2. The owner decision artefact under `docs/wiki/sources/decisions/` — for the precise wording the owner used.
-3. The project's high-level design / architecture / strategy documents (typical paths: `docs/<project>-architecture.md`, `docs/<project>-hld.md`, or whatever the project's `.specflow/config.md` references) — for cost / FinOps / cross-cloud rationale and structural framing.
+3. The project's high-level design / architecture / strategy documents (typical paths: `docs/<project>-architecture.md`, `docs/<project>-hld.md`, or whatever the project's `.specfoundry/config.md` references) — for cost / FinOps / cross-cloud rationale and structural framing.
 4. The project's product specification — for behaviour-driven decisions.
-5. EARS files under `docs/specflow/ears/` — for decisions that emerged from a spec-gap pass.
+5. EARS files under `docs/specfoundry/ears/` — for decisions that emerged from a spec-gap pass.
 
 **Five required sections (in order).**
 
@@ -369,7 +369,7 @@ The full Mode B sequence the curator walks in order. Run this checklist literall
   - Flows: primary EARS specs without a journey page; UI test plans for cross-screen flows.
   - Runbooks: admin/migration/recovery scripts referenced in incidents but not yet written up; runbooks with `last_drilled: never` or not drilled in 90+ days surface in `_hot.md` health.
   - Dependencies: lock-file deltas across cycles, packages crossing the network boundary without a page, vendor SLA changes.
-  - Policies: non-functional constraints declared in `.specflow/config.md` `## Project Constraints` or referenced in EARS specs without a page; runtime enforcement code without a corresponding policy page.
+  - Policies: non-functional constraints declared in `.specfoundry/config.md` `## Project Constraints` or referenced in EARS specs without a page; runtime enforcement code without a corresponding policy page.
   - Risks: `@security-auditor` findings in cycle reports without a risk page; high-severity TODOs/FIXMEs that flag accepted risk; threat-model gaps surfaced by ADRs/policies; risks with `status: open` surface in `_hot.md`.
 - [ ] **12. Refresh `_hot.md`.** Rebuild from current state per §9.3.
 - [ ] **13. Update `index.md`.** Re-list every page under `decisions/`, `domains/`, `patterns/`, `interfaces/`, `flows/`, `runbooks/`, `dependencies/`, `policies/`, `risks/` per §9.4.
@@ -381,7 +381,7 @@ After step 14, produce the diff proposal in the curator agent's §5 format. **ST
 
 ## 9. Control files (Karpathy second-brain plumbing)
 
-The wiki has four control files that coordinate cadence and provide audit / orientation. They are seeded by `/specflow:wiki-init`; this section defines how the curator reads and updates them at runtime.
+The wiki has four control files that coordinate cadence and provide audit / orientation. They are seeded by `/specfoundry:wiki-init`; this section defines how the curator reads and updates them at runtime.
 
 ### 9.1 `docs/wiki/sources/_pending.md` — compilation queue
 

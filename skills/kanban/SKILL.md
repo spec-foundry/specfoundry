@@ -1,6 +1,6 @@
 ---
 name: kanban
-description: Manages Kanban state in GitHub Projects — status reports, task transitions, unblock detection. Use when the user runs /specflow:status or /specflow:implement needs to move a task.
+description: Manages Kanban state in GitHub Projects — status reports, task transitions, unblock detection. Use when the user runs /specfoundry:status or /specfoundry:implement needs to move a task.
 ---
 
 # Kanban Manager
@@ -24,12 +24,12 @@ This skill supports three modes: **status**, **move**, and **unblock**.
 
 ## Mode 1: Status Report
 
-**Triggered by:** `/specflow:status [epic-name or "all"]`
+**Triggered by:** `/specfoundry:status [epic-name or "all"]`
 
 ### Process
 
-1. Read `.specflow/config.md` for project identity (owner, repo, project-number)
-2. Read the latest receipt file from `docs/specflow/published/` to get CONTRACT → issue mapping
+1. Read `.specfoundry/config.md` for project identity (owner, repo, project-number)
+2. Read the latest receipt file from `docs/specfoundry/published/` to get CONTRACT → issue mapping
 3. Fetch all project items:
 
 ```bash
@@ -49,7 +49,7 @@ gh issue view {issue-number} --repo {owner}/{repo} --json title,labels,milestone
 ### Output Format
 
 ```
-## specflow Status Report — [date]
+## specfoundry Status Report — [date]
 
 ### Epic: S1 Foundation        ████████░░  80%  (8/10 Done)
 ### Epic: S2 Core Screens      ██░░░░░░░░  20%  (3/14 Done)
@@ -85,8 +85,8 @@ If filtering by Epic, show only that Epic's items.
 
 ## Mode 2: Move Task
 
-**Triggered by:** `/specflow:status move [issue-number] [target-column]`
-**Also used internally by:** `/specflow:implement` (auto-move to In Progress)
+**Triggered by:** `/specfoundry:status move [issue-number] [target-column]`
+**Also used internally by:** `/specfoundry:implement` (auto-move to In Progress)
 
 ### Process
 
@@ -125,7 +125,7 @@ gh project item-edit \
 
 ### Auto-Move (no confirmation needed)
 
-When called by `/specflow:implement`, the move to "In Progress" does NOT require
+When called by `/specfoundry:implement`, the move to "In Progress" does NOT require
 confirmation — it's an expected part of the implement workflow. The user already
 confirmed by invoking implement.
 
@@ -133,7 +133,7 @@ confirmed by invoking implement.
 
 ## Mode 3: Unblock Report
 
-**Triggered by:** `/specflow:status unblock`
+**Triggered by:** `/specfoundry:status unblock`
 
 ### Process
 
@@ -155,8 +155,8 @@ Tasks now unblocked:
   #58  [UI] Score display component — was blocked by #47 ✓
 
 Suggested moves:
-  /specflow:status move 51 "To Do (Ready)"
-  /specflow:status move 58 "To Do (Ready)"
+  /specfoundry:status move 51 "To Do (Ready)"
+  /specfoundry:status move 58 "To Do (Ready)"
 ```
 
 ---

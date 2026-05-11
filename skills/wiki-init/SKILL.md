@@ -1,11 +1,11 @@
 ---
 name: wiki-init
-description: Bootstraps or repairs the Karpathy-style engineering wiki under docs/wiki/ in the target project. Detects current state, plans deltas against the target schema version, proposes a diff, and on owner approval seeds directories, control files (_pending.md, _log.md, _hot.md, index.md, glossary.md, lessons.md), templates (ADR/primer/pattern), the wiki schema file (docs/wiki/wiki/CLAUDE.md), and amends the project root CLAUDE.md with a wiki policies block between idempotent marker comments. Idempotent — safe to re-run for repair or schema-version bumps. Use when the user runs /specflow:wiki-init or asks to set up the wiki for a new project.
+description: Bootstraps or repairs the Karpathy-style engineering wiki under docs/wiki/ in the target project. Detects current state, plans deltas against the target schema version, proposes a diff, and on owner approval seeds directories, control files (_pending.md, _log.md, _hot.md, index.md, glossary.md, lessons.md), templates (ADR/primer/pattern), the wiki schema file (docs/wiki/wiki/CLAUDE.md), and amends the project root CLAUDE.md with a wiki policies block between idempotent marker comments. Idempotent — safe to re-run for repair or schema-version bumps. Use when the user runs /specfoundry:wiki-init or asks to set up the wiki for a new project.
 ---
 
 # Wiki Init — Bootstrap & Repair Procedure
 
-This skill provides the procedure for `/specflow:wiki-init`. It enforces idempotency, two-pass HITL, and schema-version pinning so that a single command serves three use cases:
+This skill provides the procedure for `/specfoundry:wiki-init`. It enforces idempotency, two-pass HITL, and schema-version pinning so that a single command serves three use cases:
 
 1. **Bootstrap** — wiki does not exist yet; create the full structure.
 2. **Repair** — wiki partially exists; fill gaps, never overwrite owner-edited content.
@@ -16,13 +16,13 @@ The procedure writes only into the **target project's** working tree:
 - `docs/wiki/` and its subtree
 - The project's root `CLAUDE.md` (unless `--no-root-amend`)
 
-It never writes to the specflow plugin itself.
+It never writes to the specfoundry plugin itself.
 
 ## Current schema version
 
 `schema_version: 1` (this plugin's shipped layout)
 
-The schema version is recorded in the YAML frontmatter of `docs/wiki/wiki/CLAUDE.md`. Any future change to the wiki layout, control-file formats, or root CLAUDE.md block bumps this number and triggers a migration proposal on next `/specflow:wiki-init` run.
+The schema version is recorded in the YAML frontmatter of `docs/wiki/wiki/CLAUDE.md`. Any future change to the wiki layout, control-file formats, or root CLAUDE.md block bumps this number and triggers a migration proposal on next `/specfoundry:wiki-init` run.
 
 ## 1. Boundaries (enforcement layer)
 
@@ -49,13 +49,13 @@ Two passes. The two passes MUST NOT be combined.
 
 Walk the target project and answer:
 
-1. **Project root.** Is there a `CLAUDE.md` or `.specflow/config.md` in the cwd? If neither, abort with the failure message in `commands/wiki-init.md` §6.
+1. **Project root.** Is there a `CLAUDE.md` or `.specfoundry/config.md` in the cwd? If neither, abort with the failure message in `commands/wiki-init.md` §6.
 2. **Wiki state.** Does `docs/wiki/` exist? Inventory:
    - Directories present: `sources/`, `sources/cycles/`, `sources/decisions/`, `wiki/`, `wiki/decisions/`, `wiki/domains/`, `wiki/patterns/`, `wiki/interfaces/`, `wiki/flows/`, `wiki/runbooks/`, `wiki/dependencies/`, `wiki/policies/`, `wiki/risks/`.
    - Control files present: `sources/_pending.md`, `wiki/_log.md`, `wiki/_hot.md`, `wiki/index.md`, `wiki/glossary.md`, `wiki/lessons.md`, `wiki/CLAUDE.md`.
    - Templates present: `wiki/decisions/_template.md`, `wiki/domains/_template.md`, `wiki/patterns/_template.md`, `wiki/interfaces/_template.md`, `wiki/flows/_template.md`, `wiki/runbooks/_template.md`, `wiki/dependencies/_template.md`, `wiki/policies/_template.md`, `wiki/risks/_template.md`.
 3. **Schema version.** If `wiki/CLAUDE.md` exists, read its frontmatter `schema_version`. Compare to target.
-4. **Root CLAUDE.md state.** Is there a `CLAUDE.md` at the project root? Does it already contain the markers `<!-- specflow:wiki-policies:start -->` / `<!-- specflow:wiki-policies:end -->`? If yes, is the content between them at the current shipped block?
+4. **Root CLAUDE.md state.** Is there a `CLAUDE.md` at the project root? Does it already contain the markers `<!-- specfoundry:wiki-policies:start -->` / `<!-- specfoundry:wiki-policies:end -->`? If yes, is the content between them at the current shipped block?
 5. **User-edited content.** For each present seed file, read it and compare to the shipped seed content. If it diverges (more than whitespace), mark as **owner-edited — preserve**.
 
 ## 4. Delta computation
@@ -136,7 +136,7 @@ On approval (or modified approval), perform writes in this order. Each write is 
    - `risks-_template.md` → `docs/wiki/wiki/risks/_template.md`
 4. **Seed or update wiki schema** (`CLAUDE.md.template` → `docs/wiki/wiki/CLAUDE.md`). If the file exists and is owner-edited, surface a Modify request rather than overwriting. The schema version is written into the frontmatter.
 5. **Amend root `CLAUDE.md`** (skip entirely if `--no-root-amend` was passed):
-   - Read the file. Locate the markers `<!-- specflow:wiki-policies:start -->` and `<!-- specflow:wiki-policies:end -->`.
+   - Read the file. Locate the markers `<!-- specfoundry:wiki-policies:start -->` and `<!-- specfoundry:wiki-policies:end -->`.
    - If markers are present: replace everything between them (inclusive of the markers themselves) with the rendered block from `root-claude-block.template`.
    - If markers are absent: append a single newline followed by the rendered block to end of file.
    - Never touch content outside the markers.
@@ -156,7 +156,7 @@ The timestamp uses the current local date/time in the `YYYY-MM-DD HH:MM` form. T
 After Pass 2, output:
 
 ```markdown
-## /specflow:wiki-init — applied
+## /specfoundry:wiki-init — applied
 
 Mode: [bootstrap | repair | schema-bump v<M>→v<N>]
 Schema version: <N>
@@ -172,8 +172,8 @@ Schema version: <N>
 
 ### Next steps
 - Per-cycle distillation runs through the project's TDD orchestrator (e.g. triad.md Phase 8.5).
-- Run `/specflow:wiki` end-of-sprint to compile the first batch of cycles.
-- Stage and commit the new files when ready — `/specflow:wiki-init` does not commit.
+- Run `/specfoundry:wiki` end-of-sprint to compile the first batch of cycles.
+- Stage and commit the new files when ready — `/specfoundry:wiki-init` does not commit.
 ```
 
 ## 8. Schema migration notes
@@ -188,7 +188,7 @@ When this plugin ships a schema version higher than what is in the project:
 ## 9. Failure modes (for the skill body)
 
 - **Cannot detect project root** → abort with message; do not enter HITL gate.
-- **Plugin templates missing** → abort with message: *"wiki-init templates missing from plugin; reinstall specflow."*
+- **Plugin templates missing** → abort with message: *"wiki-init templates missing from plugin; reinstall specfoundry."*
 - **Pass 2 write fails partway** → surface the partial state in the summary so the owner can re-run; the operation is idempotent so re-runs are safe.
 
 ## 10. Process summary

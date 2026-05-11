@@ -1,19 +1,19 @@
 ---
 agent: agent
-description: "Generate or update .specflow/config.md by analyzing the project's CLAUDE.md, repo structure, and GitHub metadata. Creates artifact directories if needed."
+description: "Generate or update .specfoundry/config.md by analyzing the project's CLAUDE.md, repo structure, and GitHub metadata. Creates artifact directories if needed."
 tools: ['search/codebase', 'edit/editFiles', 'web/fetch', 'web/githubRepo']
 ---
 
-# /specflow-init
+# /specfoundry-init
 
-Generate or update `.specflow/config.md` by introspecting the workspace.
+Generate or update `.specfoundry/config.md` by introspecting the workspace.
 
 **Input:** `${input:mode:Leave empty to auto-detect, or pass 'force' to overwrite existing config}`
 
 ## Preconditions
 
 1. Verify `gh` CLI is authenticated (`gh auth status`). If not, STOP and tell the user to run `gh auth login`.
-2. If `.specflow/config.md` already exists and the input is not `force`, ask before overwriting: *"`.specflow/config.md` already exists. Update it (preserve owner sections), regenerate from scratch, or cancel?"*
+2. If `.specfoundry/config.md` already exists and the input is not `force`, ask before overwriting: *"`.specfoundry/config.md` already exists. Update it (preserve owner sections), regenerate from scratch, or cancel?"*
 
 ## Procedure
 
@@ -23,8 +23,8 @@ Translate Claude tool references per `#file:AGENTS.md` (§ Tool surface translat
 
 ## Post-conditions
 
-- `.specflow/config.md` written or updated.
-- Empty artifact directories created if missing: `docs/specflow/ears/`, `docs/specflow/contracts/`, `docs/specflow/plans/`, `docs/specflow/published/`. Each gets a `.gitkeep`.
+- `.specfoundry/config.md` written or updated.
+- Empty artifact directories created if missing: `docs/specfoundry/ears/`, `docs/specfoundry/contracts/`, `docs/specfoundry/plans/`, `docs/specfoundry/published/`. Each gets a `.gitkeep`.
 - Report what was created vs. updated; print the next-step command.
 
 ## Reference
