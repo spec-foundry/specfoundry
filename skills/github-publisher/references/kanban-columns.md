@@ -1,7 +1,7 @@
 # Kanban Column Reference
 
 The Kanban workflow uses GitHub Projects' "Status" single-select field.
-Column definitions and transition rules for specflow.
+Column definitions and transition rules for specfoundry.
 
 ---
 
@@ -9,9 +9,9 @@ Column definitions and transition rules for specflow.
 
 | Column | Meaning | Entry Condition | Who Acts |
 |--------|---------|----------------|----------|
-| **Icebox** | Specified but not yet prioritized | Published by specflow | — |
+| **Icebox** | Specified but not yet prioritized | Published by specfoundry | — |
 | **To Do (Ready)** | All blockers Done, Prompt Contract complete | Human moves after review | Human |
-| **In Progress (Triad Active)** | AI agents executing RED → GREEN → REFACTOR | `/specflow:implement` moves here | AI |
+| **In Progress (Triad Active)** | AI agents executing RED → GREEN → REFACTOR | `/specfoundry:implement` moves here | AI |
 | **HITL Review** | REFACTOR plan ready, awaiting human approval | Triad pauses at REFACTOR gate | Human |
 | **Done** | Merged to main, all quality gates passed | Human approves and merges | Human |
 
@@ -22,23 +22,23 @@ Column definitions and transition rules for specflow.
 ```
 Icebox → To Do (Ready)
   Condition: Human reviews and confirms task is ready
-  Action: Human moves card manually or via /specflow:status move
+  Action: Human moves card manually or via /specfoundry:status move
 
 To Do (Ready) → In Progress (Triad Active)
-  Condition: /specflow:implement invoked for this task
-  Action: specflow:kanban moves card automatically
+  Condition: /specfoundry:implement invoked for this task
+  Action: specfoundry:kanban moves card automatically
 
 In Progress (Triad Active) → HITL Review
   Condition: Triad loop reaches REFACTOR gate
-  Action: specflow:kanban moves card automatically
+  Action: specfoundry:kanban moves card automatically
 
 HITL Review → In Progress (Triad Active)
   Condition: Human requests changes to REFACTOR plan
-  Action: specflow:kanban moves card back
+  Action: specfoundry:kanban moves card back
 
 HITL Review → Done
   Condition: Human approves, PR merged, all quality gates pass
-  Action: Human moves card manually or via /specflow:status move
+  Action: Human moves card manually or via /specfoundry:status move
 
 Done → (terminal)
   No transitions out of Done
@@ -67,7 +67,7 @@ gh project field-list {project-number} --owner {owner} --format json
 # - options array with id and name for each column
 ```
 
-Store these IDs in `.specflow/config.md` once discovered:
+Store these IDs in `.specfoundry/config.md` once discovered:
 
 ```markdown
 ## GitHub Project Fields

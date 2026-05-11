@@ -5,7 +5,7 @@ last_updated: __TODAY__
 
 # Wiki Curator — Audit Trail
 
-Every automated run of `@wiki-curator` (Mode A and Mode B) and every `/specflow:wiki-init` invocation appends an entry here. The log is append-only and grep-parseable; it is the only persistent record of what the curator has done.
+Every automated run of `@wiki-curator` (Mode A and Mode B) and every `/specfoundry:wiki-init` invocation appends an entry here. The log is append-only and grep-parseable; it is the only persistent record of what the curator has done.
 
 ## Format
 
@@ -19,9 +19,9 @@ Every automated run of `@wiki-curator` (Mode A and Mode B) and every `/specflow:
 
 Run types:
 
-- `wiki-init` — bootstrap, repair, or schema-bump from `/specflow:wiki-init`.
+- `wiki-init` — bootstrap, repair, or schema-bump from `/specfoundry:wiki-init`.
 - `mode-A` — per-cycle distillation from the TDD orchestrator (e.g. `triad.md` Phase 8.5).
-- `mode-B` — end-of-sprint compilation pass from `/specflow:wiki`.
+- `mode-B` — end-of-sprint compilation pass from `/specfoundry:wiki`.
 
 Subject is whichever of these is most informative:
 

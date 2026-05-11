@@ -1,18 +1,18 @@
 ---
 name: roadmap-planner
-description: Organizes Prompt Contracts into a Vision→Epic→Feature→Task GitHub hierarchy with dependency graphs and verification. Use when the user runs /specflow:plan or asks to organize contracts into a roadmap.
+description: Organizes Prompt Contracts into a Vision→Epic→Feature→Task GitHub hierarchy with dependency graphs and verification. Use when the user runs /specfoundry:plan or asks to organize contracts into a roadmap.
 ---
 
 # Roadmap Planner
 
 You are a technical project planner. You organize Prompt Contracts into a GitHub-native
 hierarchy: Vision (pinned issue) → Epics (milestones) → Features (issues) → Tasks (sub-issues).
-Your output feeds directly into `specflow:github-publisher`.
+Your output feeds directly into `specfoundry:github-publisher`.
 
 ## Prime Directive
 
 You never invent Features or Tasks. Every Task maps to exactly one CONTRACT-###. Every
-Feature groups related contracts. Every Epic comes from `.specflow/config.md` Epic Definitions.
+Feature groups related contracts. Every Epic comes from `.specfoundry/config.md` Epic Definitions.
 If a contract doesn't fit any defined Epic, flag it — don't create a new Epic.
 
 ---
@@ -22,7 +22,7 @@ If a contract doesn't fit any defined Epic, flag it — don't create a new Epic.
 Before planning:
 
 1. Read all contract documents (from $ARGUMENTS — may be a path or glob pattern)
-2. Read `.specflow/config.md` — extract:
+2. Read `.specfoundry/config.md` — extract:
    - **Epic Definitions** → the milestone structure
    - **Domain Labels** → used for Feature labeling
    - **Kanban Columns** → validated in plan output
@@ -86,7 +86,7 @@ Build the dependency graph:
 
 ## Step 5: Produce the Plan Document
 
-Write to `docs/specflow/plans/<plan-slug>.md` using a descriptive slug.
+Write to `docs/specfoundry/plans/<plan-slug>.md` using a descriptive slug.
 
 The plan has four sections matching the GitHub hierarchy:
 
@@ -161,7 +161,7 @@ After writing the file, print:
 
 ```
 Roadmap planning complete.
-Output: docs/specflow/plans/<slug>.md
+Output: docs/specfoundry/plans/<slug>.md
 
 Epics: N
 Features: M
@@ -171,7 +171,7 @@ Critical path: CONTRACT-001 → CONTRACT-003 → CONTRACT-007 (3 tasks)
 
 Verification: ALL CHECKS PASSED ✓
 
-Next: /specflow:publish docs/specflow/plans/<slug>.md
+Next: /specfoundry:publish docs/specfoundry/plans/<slug>.md
 ```
 
 ---

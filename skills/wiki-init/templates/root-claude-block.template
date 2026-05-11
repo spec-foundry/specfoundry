@@ -1,4 +1,4 @@
-<!-- specflow:wiki-policies:start -->
+<!-- specfoundry:wiki-policies:start -->
 ## Engineering Wiki
 
 The engineering wiki lives at `docs/wiki/`. It is a Karpathy-style second brain
@@ -26,12 +26,12 @@ only.
 
 **Commands:**
 
-- `/specflow:wiki-init` — bootstrap or repair the wiki layout (idempotent).
-- `/specflow:wiki` — end-of-sprint compilation pass (Mode B).
+- `/specfoundry:wiki-init` — bootstrap or repair the wiki layout (idempotent).
+- `/specfoundry:wiki` — end-of-sprint compilation pass (Mode B).
 - Per-cycle distillation (Mode A) is invoked by the project's TDD orchestrator
   (e.g. `triad.md` Phase 8.5).
 
 For the full schema, folder map, and operating rules, see
 `docs/wiki/wiki/CLAUDE.md` (auto-loaded by Claude Code when working inside the
 wiki tree).
-<!-- specflow:wiki-policies:end -->
+<!-- specfoundry:wiki-policies:end -->

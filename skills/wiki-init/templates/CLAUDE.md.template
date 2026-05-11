@@ -70,8 +70,8 @@ This order is enforced at the schema layer because `_hot.md` is the only file re
 
 ## Curator commands
 
-- `/specflow:wiki-init` — bootstrap or repair this layout (idempotent).
-- `/specflow:wiki` — Mode B compilation pass (end-of-sprint).
+- `/specfoundry:wiki-init` — bootstrap or repair this layout (idempotent).
+- `/specfoundry:wiki` — Mode B compilation pass (end-of-sprint).
 - Mode A — per-cycle distillation, invoked from the TDD orchestrator (e.g. `triad.md` Phase 8.5).
 
 All three are read-and-propose first, write-only-on-approval. Same shape as the project's REFACTOR gate.
@@ -144,4 +144,4 @@ A pattern earns a page in `patterns/` only when **3 known consumers** exist in t
 
 ## Schema version
 
-This file's frontmatter `schema_version` pins the layout. If specflow ships a newer version, the next `/specflow:wiki-init` run proposes a migration diff. Do not edit `schema_version` by hand.
+This file's frontmatter `schema_version` pins the layout. If specfoundry ships a newer version, the next `/specfoundry:wiki-init` run proposes a migration diff. Do not edit `schema_version` by hand.

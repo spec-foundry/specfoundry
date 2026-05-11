@@ -6,7 +6,7 @@ refresh_run: wiki-init (initial seed)
 
 # Wiki — Hot
 
-Read this file first when consulting the wiki. Target size: < 500 tokens. Refreshed by `@wiki-curator` at the end of every Mode B run, and on bootstrap by `/specflow:wiki-init`.
+Read this file first when consulting the wiki. Target size: < 500 tokens. Refreshed by `@wiki-curator` at the end of every Mode B run, and on bootstrap by `/specfoundry:wiki-init`.
 
 ## Active decisions (last 30 days)
 
