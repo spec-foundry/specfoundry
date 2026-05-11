@@ -52,7 +52,7 @@ On approval, the skill performs writes in this order:
 2. Seed missing control files (`_pending.md`, `_log.md`, `_hot.md`, `index.md`, `glossary.md`, `lessons.md`).
 3. Seed missing templates (`decisions/_template.md`, `domains/_template.md`, `patterns/_template.md`).
 4. Seed or update the wiki schema file (`docs/wiki/wiki/CLAUDE.md`) with the target schema version.
-5. Unless `--no-root-amend`, amend the project root `CLAUDE.md` between the markers `<!-- specflow:wiki-policies:start -->` / `<!-- specflow:wiki-policies:end -->`. If the markers are absent, append the block at end of file. If present, replace content between them.
+5. Unless `--no-root-amend`, amend the project root `CLAUDE.md` between the markers `<!-- specfoundry:wiki-policies:start -->` / `<!-- specfoundry:wiki-policies:end -->`. If the markers are absent, append the block at end of file. If present, replace content between them.
 6. Append a bootstrap entry to `docs/wiki/wiki/_log.md` with timestamp, schema version, files written, files skipped.
 
 After writes, output a summary:
@@ -61,18 +61,18 @@ After writes, output a summary:
 - **Files skipped (already present).** List paths.
 - **Root CLAUDE.md.** Either *"amended (block updated)"*, *"amended (block appended)"*, or *"skipped (--no-root-amend)"*.
 - **Schema version.** Set to N.
-- **Next steps.** Remind the owner: *"Run `/specflow:wiki` end-of-sprint to compile the first batch of cycles."*
+- **Next steps.** Remind the owner: *"Run `/specfoundry:wiki` end-of-sprint to compile the first batch of cycles."*
 
 ## 6. Failure modes
 
-- **Project root not detected.** No `CLAUDE.md` and no `.specflow/config.md` in cwd → output *"Cannot detect project root. Run from the project's root directory."* and exit cleanly.
+- **Project root not detected.** No `CLAUDE.md` and no `.specfoundry/config.md` in cwd → output *"Cannot detect project root. Run from the project's root directory."* and exit cleanly.
 - **Wiki already at target schema version with no missing files.** Output *"Wiki is already at schema version N; nothing to do."* and exit cleanly without entering HITL gate.
 - **User-edited content found in a seed file.** When repairing, if a seed file (e.g., `glossary.md`) has been edited beyond the empty seed, never overwrite. Surface as *"Skipped: <path> has user content."* in the diff.
 - **Boundary violation attempt.** If the procedure attempts to write outside `docs/wiki/` or the root `CLAUDE.md`, abort and surface: *"BOUNDARY VIOLATION: wiki-init attempted to write to <path>; aborted, no changes written."*
 
 ## 7. Notes
 
-- `/specflow:wiki-init` is read-and-propose first, write-only-on-approval. Same shape as `/specflow:wiki` and the project's REFACTOR gate.
+- `/specfoundry:wiki-init` is read-and-propose first, write-only-on-approval. Same shape as `/specfoundry:wiki` and the project's REFACTOR gate.
 - This command never commits. Commits are the owner's call after the diff is applied.
-- After bootstrap, per-cycle distillation runs through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and end-of-sprint compilation runs through `/specflow:wiki`.
+- After bootstrap, per-cycle distillation runs through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and end-of-sprint compilation runs through `/specfoundry:wiki`.
 - Re-running on an already-bootstrapped wiki is the canonical way to pick up a newer schema version when this plugin updates.
