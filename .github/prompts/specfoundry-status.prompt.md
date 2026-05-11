@@ -4,7 +4,7 @@ description: "Query GitHub Projects for task status. Shows epic progress, HITL i
 tools: ['search/codebase', 'web/githubRepo']
 ---
 
-# /specflow-status
+# /specfoundry-status
 
 Query live GitHub Projects data and surface an actionable Kanban status report, move tasks between columns, or detect newly unblocked tasks.
 
@@ -12,7 +12,7 @@ Query live GitHub Projects data and surface an actionable Kanban status report, 
 
 ## Preconditions
 
-1. Check `.specflow/config.md`. If present, read it and announce *"Loaded [project name] config"*. If missing, STOP — *"⚠ Cannot query status without `.specflow/config.md`. The kanban manager needs owner, repo, and project-number. Run `/specflow-init` first."*
+1. Check `.specfoundry/config.md`. If present, read it and announce *"Loaded [project name] config"*. If missing, STOP — *"⚠ Cannot query status without `.specfoundry/config.md`. The kanban manager needs owner, repo, and project-number. Run `/specfoundry-init` first."*
 2. Verify `gh` CLI is authenticated (`gh auth status`). If not, STOP and tell the user to run `gh auth login`.
 
 ## Mode dispatch
@@ -20,7 +20,7 @@ Query live GitHub Projects data and surface an actionable Kanban status report, 
 Parse the input:
 - **empty or `all`** → full Status Report.
 - **Epic name** (e.g. `S2`, `S2: Core Screens`) → Status Report filtered to that Epic.
-- **`move <issue-number> <target-column>`** → Move Task (confirmation required unless invoked by `/specflow-implement`).
+- **`move <issue-number> <target-column>`** → Move Task (confirmation required unless invoked by `/specfoundry-implement`).
 - **`unblock`** → Unblock Report (tasks whose dependencies just closed).
 
 ## Procedure

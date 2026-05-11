@@ -64,15 +64,15 @@ SPECFLOW_END="<!-- END specflow -->"
 
 # Specflow-owned files under .github/ — installed per-file, never as a directory.
 GITHUB_FILES=(
-  ".github/prompts/specflow-init.prompt.md"
-  ".github/prompts/specflow-specify.prompt.md"
-  ".github/prompts/specflow-contract.prompt.md"
-  ".github/prompts/specflow-plan.prompt.md"
-  ".github/prompts/specflow-publish.prompt.md"
-  ".github/prompts/specflow-implement.prompt.md"
-  ".github/prompts/specflow-status.prompt.md"
-  ".github/prompts/specflow-wiki-init.prompt.md"
-  ".github/prompts/specflow-wiki.prompt.md"
+  ".github/prompts/specfoundry-init.prompt.md"
+  ".github/prompts/specfoundry-specify.prompt.md"
+  ".github/prompts/specfoundry-contract.prompt.md"
+  ".github/prompts/specfoundry-plan.prompt.md"
+  ".github/prompts/specfoundry-publish.prompt.md"
+  ".github/prompts/specfoundry-implement.prompt.md"
+  ".github/prompts/specfoundry-status.prompt.md"
+  ".github/prompts/specfoundry-wiki-init.prompt.md"
+  ".github/prompts/specfoundry-wiki.prompt.md"
   ".github/agents/wiki-curator.agent.md"
 )
 

@@ -1,19 +1,19 @@
 ---
 agent: agent
-description: "Transform EARS requirements into atomic Prompt Contracts. Writes output to docs/specflow/contracts/"
+description: "Transform EARS requirements into atomic Prompt Contracts. Writes output to docs/specfoundry/contracts/"
 tools: ['search/codebase', 'edit/editFiles']
 ---
 
-# /specflow-contract
+# /specfoundry-contract
 
 Group EARS requirements into atomic tasks and write a Prompt Contract for each (GOAL / CONSTRAINTS / FORMAT / FAILURE CONDITIONS).
 
-**Input:** `${input:earsDoc:EARS document path or glob (e.g. 'docs/specflow/ears/who-5*.md' or 'docs/specflow/ears/')}`
+**Input:** `${input:earsDoc:EARS document path or glob (e.g. 'docs/specfoundry/ears/who-5*.md' or 'docs/specfoundry/ears/')}`
 
 ## Preconditions
 
-1. Check `.specflow/config.md`. If missing, STOP — *"⚠ Cannot write contracts without `.specflow/config.md`. The contract writer needs Domain Labels, Epic Definitions, and SCOPE-001..006. Run `/specflow-init` first."*
-2. If the input is empty, list `.md` files under `docs/specflow/ears/` (skip `.gitkeep`) and ask which to use, or offer to include all.
+1. Check `.specfoundry/config.md`. If missing, STOP — *"⚠ Cannot write contracts without `.specfoundry/config.md`. The contract writer needs Domain Labels, Epic Definitions, and SCOPE-001..006. Run `/specfoundry-init` first."*
+2. If the input is empty, list `.md` files under `docs/specfoundry/ears/` (skip `.gitkeep`) and ask which to use, or offer to include all.
 
 ## Procedure
 

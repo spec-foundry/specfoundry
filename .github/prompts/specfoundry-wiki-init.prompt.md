@@ -4,7 +4,7 @@ description: "Bootstrap or repair the engineering wiki structure under docs/wiki
 tools: ['search/codebase', 'edit/editFiles']
 ---
 
-# /specflow-wiki-init
+# /specfoundry-wiki-init
 
 Bootstrap or repair the engineering wiki under `docs/wiki/`. Idempotent — safe to re-run.
 
@@ -12,7 +12,7 @@ Bootstrap or repair the engineering wiki under `docs/wiki/`. Idempotent — safe
 
 ## Preconditions
 
-1. Check `.specflow/config.md`. If missing, STOP — *"⚠ Cannot bootstrap the wiki without `.specflow/config.md`. Run `/specflow-init` first."*
+1. Check `.specfoundry/config.md`. If missing, STOP — *"⚠ Cannot bootstrap the wiki without `.specfoundry/config.md`. Run `/specfoundry-init` first."*
 2. The wiki lives under `docs/wiki/`. The skill creates: `docs/wiki/sources/`, `docs/wiki/wiki/<categories>/`, control files (`_log.md`, `_hot.md`, `_pending.md`, `index.md`), and per-category templates.
 
 ## Procedure
@@ -23,7 +23,7 @@ Translate Claude tool references per `#file:AGENTS.md` (§ Tool surface translat
 
 ## HITL discipline
 
-`/specflow-wiki-init` is a bootstrap operation, but it still proposes changes before writing. Pass 1 (propose) → owner approval → Pass 2 (apply). Never combine.
+`/specfoundry-wiki-init` is a bootstrap operation, but it still proposes changes before writing. Pass 1 (propose) → owner approval → Pass 2 (apply). Never combine.
 
 ## Reference
 
