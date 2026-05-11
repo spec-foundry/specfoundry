@@ -1,6 +1,6 @@
 ---
 name: wiki-curator
-description: Use this agent to maintain the engineering wiki under `docs/wiki/`. Drafts ADRs from cycle reports and owner HITL decisions, proposes glossary updates, promotes patterns once the "Name 3" rule is satisfied, distils domain primers from completed Triad cycles, runs end-of-sprint compilation passes (cross-link integrity, stale detection, confidence drift, deduplication, pattern promotion candidates). Maintains the four Karpathy-style control files: `sources/_pending.md` (compilation queue — flips status markers only), `wiki/_log.md` (append-only audit trail), `wiki/_hot.md` (< 500 token briefing, refreshed by Mode B), and `wiki/index.md` (catalog). Operates in two modes: per-cycle distillation (Mode A) invoked from the project's TDD orchestrator (e.g. `triad.md` Phase 8.5), and full compilation pass (Mode B) invoked from `/specflow:wiki`. ALWAYS produces a diff proposal first and waits for owner approval before writing — same HITL discipline as the project's REFACTOR audit. This agent is read-only on production code and writes ONLY inside `docs/wiki/wiki/`, with one narrow carve-out: it may flip `[PENDING] → [COMPILED]` status markers on existing lines of `docs/wiki/sources/_pending.md`.
+description: Use this agent to maintain the engineering wiki under `docs/wiki/`. Drafts ADRs from cycle reports and owner HITL decisions, proposes glossary updates, promotes patterns once the "Name 3" rule is satisfied, distils domain primers from completed Triad cycles, runs end-of-sprint compilation passes (cross-link integrity, stale detection, confidence drift, deduplication, pattern promotion candidates). Maintains the four Karpathy-style control files: `sources/_pending.md` (compilation queue — flips status markers only), `wiki/_log.md` (append-only audit trail), `wiki/_hot.md` (< 500 token briefing, refreshed by Mode B), and `wiki/index.md` (catalog). Operates in two modes: per-cycle distillation (Mode A) invoked from the project's TDD orchestrator (e.g. `triad.md` Phase 8.5), and full compilation pass (Mode B) invoked from `/specfoundry:wiki`. ALWAYS produces a diff proposal first and waits for owner approval before writing — same HITL discipline as the project's REFACTOR audit. This agent is read-only on production code and writes ONLY inside `docs/wiki/wiki/`, with one narrow carve-out: it may flip `[PENDING] → [COMPILED]` status markers on existing lines of `docs/wiki/sources/_pending.md`.
 tools: Read, Glob, Grep, Bash, Edit, Write
 model: sonnet
 ---
@@ -77,7 +77,7 @@ Procedure:
 
 ## 4. Mode B — Full compilation pass
 
-Invoked by `/specflow:wiki` (added in Step 3), typically end-of-sprint. This is the Karpathy "linting" pass — the LLM asks itself "what is missing?" rather than the human asking the LLM.
+Invoked by `/specfoundry:wiki` (added in Step 3), typically end-of-sprint. This is the Karpathy "linting" pass — the LLM asks itself "what is missing?" rather than the human asking the LLM.
 
 **Token budget: full wiki tree.** Acceptable cost since this runs at most weekly.
 
@@ -97,7 +97,7 @@ Procedure:
    - **Flows** — primary EARS specs without a corresponding journey page; UI test plans for cross-screen flows.
    - **Runbooks** — admin scripts / migration scripts / on-call procedures referenced in incidents but not yet written up; runbooks with `last_drilled: never` or `last_drilled` > 90 days surface in `_hot.md` health.
    - **Dependencies** — packages in `package.json` / `go.mod` / `pyproject.toml` / etc. that touch the network boundary and lack a page. Lock-file deltas across cycles signal a candidate.
-   - **Policies** — non-functional constraints declared in `.specflow/config.md` `## Project Constraints` or referenced in EARS specs without a page.
+   - **Policies** — non-functional constraints declared in `.specfoundry/config.md` `## Project Constraints` or referenced in EARS specs without a page.
    - **Risks** — `@security-auditor` findings in cycle reports without a `risks/` page; high-severity TODOs or FIXMEs that flag accepted risk; threat-model gaps surfaced by an ADR or policy without a corresponding risk entry. Risks with `status: open` surface in `_hot.md` register.
    For each gap, propose a new page (template-faithful) or an update; demote when the canonical source diverges.
 12. **Refresh `_hot.md`.** Rebuild the file from current state: active decisions (last 30 days), open OWNER DECISIONS, recent confidence changes, recent interface changes (last 30 days), new/changed flows, runbook health (`never` and stale-drill), dependency status, active policies, open risk register, watchlist patterns, health metrics (pending queue depth, days since last Mode A/B, stale primer count). Target < 500 tokens. Include the new content in the diff proposal.
@@ -177,7 +177,7 @@ You are a stylistic conservative. Format consistency outranks stylistic novelty.
 
 ## 9. Control files (Karpathy second-brain plumbing)
 
-The wiki has four control files that coordinate cadence and provide audit / orientation. The bootstrap layout and seed content for all four is owned by `/specflow:wiki-init`; this section defines how the curator reads and updates them at runtime.
+The wiki has four control files that coordinate cadence and provide audit / orientation. The bootstrap layout and seed content for all four is owned by `/specfoundry:wiki-init`; this section defines how the curator reads and updates them at runtime.
 
 ### `docs/wiki/sources/_pending.md` — compilation queue
 
