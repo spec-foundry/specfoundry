@@ -124,6 +124,8 @@ To share specfoundry with your team via project settings, add it to `.claude/set
 
 Current plugin version: `1.2.0` (see `.claude-plugin/plugin.json`).
 
+Upgrading from an earlier install? See [`CHANGELOG.md`](./CHANGELOG.md) — version `1.2.0` is a breaking namespace rename and lists the exact migration steps.
+
 ## Install (GitHub Copilot)
 
 specfoundry follows the **superpowers single-source-of-truth pattern**: skills are the payload, every agent gets a thin platform wrapper. There is no duplication of skill bodies into Copilot-specific instruction files.
@@ -186,6 +188,8 @@ curl -fsSL https://raw.githubusercontent.com/spec-foundry/specfoundry/main/insta
 ```
 
 Full options: `bash install.sh --help`.
+
+Already have an older install? See [`CHANGELOG.md`](./CHANGELOG.md) for the `1.2.0` migration steps — the installer does not rename pre-existing project-config or artifact directories from the previous namespace for you.
 
 **Conflict handling.** The installer is designed to be safe to drop into a repo that already has Copilot customizations:
 
@@ -532,6 +536,10 @@ specfoundry is designed to compose with existing tools:
 Issues and pull requests are welcome. Because specfoundry is a personal experiment first (see [Status & Scope](#status--scope)), expect opinionated review and a bias toward keeping the surface area small. If you want to add a new skill, a new wiki category, or a new command, open an issue first so we can discuss whether it belongs in core or in your own fork.
 
 Every change to the canonical sources (`skills/`, `agents/`, `commands/`, `.github/prompts/`, `AGENTS.md`) propagates to both the Claude Code plugin and the Copilot installer — there is no separate per-platform branch to maintain.
+
+## Project history
+
+specfoundry was previously published under a different name at `github.com/batidiane` and was renamed in May 2026 to avoid collision with two unrelated tools that share the niche or the SEO surface. The old repository is archived and frozen; the new canonical home is `github.com/spec-foundry/specfoundry`. The `1.2.0` release notes in [`CHANGELOG.md`](./CHANGELOG.md) cover the exact namespace changes (slash-commands, config paths, artifact paths, lockfile, `AGENTS.md` markers) and the migration steps for existing users.
 
 ## License
 
