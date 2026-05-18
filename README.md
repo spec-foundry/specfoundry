@@ -19,7 +19,7 @@ That means:
 - **Not a product.** It ships as-is, without roadmap guarantees or support commitments.
 - **Use it freely, adapt it freely.** MIT-licensed. Fork it, carve out the pieces you want, rewire the skills — everything is plain markdown.
 - **Composable, not exclusive.** specfoundry is designed to work *alongside* [superpowers](https://github.com/obra/superpowers) rather than replace it. `/specfoundry:implement` can hand off to [`superpowers:test-driven-development`](https://github.com/obra/superpowers), and the brainstorming / planning / verification skills from superpowers complement specfoundry's artifact pipeline cleanly.
-- **Pairs with [triad](https://github.com/batidiane/triad).** triad is a companion plugin — a multi-agent TDD orchestrator (DESIGN → RED → GREEN → REFACTOR → QUALITY) that specfoundry prefers for the implementation phase when it's installed. The wiki's per-cycle distillation hook (Mode A) is designed to fit a Phase 8.5 in that orchestrator.
+- **Pairs with [triad](https://github.com/batidiane/triad).** triad is a companion plugin — a multi-agent TDD orchestrator (DESIGN → RED → GREEN → REFACTOR → QUALITY) that specfoundry prefers for the implementation phase when it's installed. Cycle-source capture is workflow-agnostic: it is the final step of `/specfoundry:implement` itself, so it fires identically whether triad, superpowers, or self-drive ran the cycle — no orchestrator hook required.
 
 If you want a more complete or vendor-backed SDD experience, use spec-kit. If you want a broader skills toolkit, use superpowers. If you want a small, hackable, GitHub-native pipeline tuned to one person's taste, this is it.
 
@@ -419,8 +419,8 @@ Everything the curator writes is preceded by a diff proposal. Nothing is applied
 
 ```
 docs/wiki/
-├── sources/                     # Append-only; populated by the TDD orchestrator
-│   ├── cycles/                  # One archived cycle report per Triad cycle
+├── sources/                     # Append-only; written by the implementing session
+│   ├── cycles/                  # _template.md + one grounded dump per cycle (final step of /specfoundry:implement)
 │   ├── decisions/               # Owner-decision artefacts from HITL gates
 │   └── _pending.md              # Compilation queue (control file)
 └── wiki/                        # Curated; only @wiki-curator writes here
@@ -481,7 +481,8 @@ Patterns are gated by **"Name 3"**: a pattern earns a `patterns/` page only when
 
 ### Two modes, two cadences
 
-- **Mode A — per-cycle distillation.** Invoked by the project's TDD orchestrator (e.g. `triad.md` Phase 8.5) immediately after a cycle archives its report under `sources/cycles/`. Token budget: < 5K. The curator reads the cycle report, `_hot.md`, `index.md`, `glossary.md`, and any wiki files the cycle names by path — never the full tree. It produces a small diff proposal: candidate ADRs, glossary updates, lesson updates, primer touches, pattern-promotion borderlines, interface/flow/runbook/dependency/policy candidates.
+- **Source capture (not a curator mode).** The mandatory final step of `/specfoundry:implement` — the implementing session itself, which has first-hand context of the cycle — writes a grounded dump to `sources/cycles/<id>-<slug>.md` and queues it `[PENDING]`. This is the single, workflow-agnostic producer of cycle sources (fires on `/triad`, `superpowers`, or self-drive). It never touches `wiki/` and never invokes the curator. This is what guarantees the curator always has real material and can never confabulate a cycle.
+- **Mode A — targeted per-cycle distillation.** Optional. Run against a cycle whose source archive *already exists*. Token budget: < 5K. The curator reads the cycle dump, `_hot.md`, `index.md`, `glossary.md`, and any wiki files the cycle names by path — never the full tree. It produces a small diff proposal: candidate ADRs, glossary updates, lesson updates, primer touches, pattern-promotion borderlines, interface/flow/runbook/dependency/policy candidates. If no source archive exists, the curator refuses (hard pre-Pass-1 abort) rather than distil from thin context.
 - **Mode B — end-of-sprint compilation.** Invoked by `/specfoundry:wiki`. Token budget: the full wiki tree. The curator walks a twelve-step checklist: load tree → process the pending queue → cross-link integrity → stale detection → confidence drift (promotions and demotions) → pattern promotion candidates → deduplication → missing pages → interface surface scan → flow / runbook / dependency / policy scan → refresh `_hot.md` → update `index.md` → append `_log.md`.
 
 Mode B supports a `--scope` filter to narrow the pass to one category (`decisions`, `domains`, `patterns`, `interfaces`, `flows`, `runbooks`, `dependencies`, `policies`, `risks`, `glossary`, or `lessons`) while still respecting the full-tree budget for cross-link integrity.
@@ -515,11 +516,11 @@ The command follows the same two-pass HITL discipline: it detects the current st
 
 specfoundry is designed to compose with existing tools:
 
-- **[triad](https://github.com/batidiane/triad)** — companion plugin, a multi-agent TDD orchestrator (DESIGN → RED → GREEN → REFACTOR → QUALITY). `/specfoundry:implement` invokes `/triad` automatically if it's installed, passing the Prompt Contract as the task spec. The wiki's per-cycle distillation (Mode A) is designed to fit in as a Phase 8.5 step that archives the cycle report under `docs/wiki/sources/cycles/` and queues it for the curator.
+- **[triad](https://github.com/batidiane/triad)** — companion plugin, a multi-agent TDD orchestrator (DESIGN → RED → GREEN → REFACTOR → QUALITY). `/specfoundry:implement` invokes `/triad` automatically if it's installed, passing the Prompt Contract as the task spec. Cycle-source capture happens *after* the workflow returns, in `/specfoundry:implement`'s own final step — so triad needs no archiving hook; the dump is written and queued regardless of which workflow ran.
 - **[superpowers](https://github.com/obra/superpowers)** — specfoundry is fully compatible. If `/triad` isn't available, `/specfoundry:implement` falls back to `superpowers:test-driven-development`. The `superpowers:brainstorming`, `writing-plans`, and `verification-before-completion` skills all pair naturally with the specfoundry pipeline.
 - **Brainstorming** — upstream idea exploration (e.g. `superpowers:brainstorming`) feeds into `/specfoundry:specify`.
 - **Code review** — the human gate at HITL Review integrates with your existing PR workflow.
-- **Existing agents** — any tester, implementer, or architect agent you already use can consume Prompt Contracts as their exact spec, and any cycle they archive into `docs/wiki/sources/cycles/` becomes raw material for the curator.
+- **Existing agents** — any tester, implementer, or architect agent you already use can consume Prompt Contracts as their exact spec; `/specfoundry:implement`'s final step still captures the grounded cycle dump into `docs/wiki/sources/cycles/` afterward, so the curator always has raw material no matter which agent ran the cycle.
 
 ## Inspiration & Related Work
 

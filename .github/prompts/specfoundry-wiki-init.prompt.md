@@ -8,7 +8,7 @@ tools: ['search/codebase', 'edit/editFiles']
 
 Bootstrap or repair the engineering wiki under `docs/wiki/`. Idempotent — safe to re-run.
 
-**Input:** `${input:mode:'wiki' (default) for the engineering wiki, 'agent' to bootstrap the wiki-curator agent in agents/, 'orchestrator' to add the orchestrator HITL hook}`
+**Input:** `${input:args:(empty) for bootstrap/repair, '--no-root-amend' to skip the root CLAUDE.md block, or '--schema-version <N>' to target a specific schema version}`
 
 ## Preconditions
 

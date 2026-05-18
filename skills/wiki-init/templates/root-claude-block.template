@@ -3,9 +3,10 @@
 
 The engineering wiki lives at `docs/wiki/`. It is a Karpathy-style second brain
 maintained by `@wiki-curator` under two-pass HITL discipline. The wiki has two
-halves: `docs/wiki/sources/` is append-only (populated by the TDD orchestrator
-and owner-decision capture); `docs/wiki/wiki/` is curated by `@wiki-curator`
-only.
+halves: `docs/wiki/sources/` is append-only (cycle dumps written by the
+implementing session as the final step of `/specfoundry:implement`; owner
+decisions by owner-decision capture); `docs/wiki/wiki/` is curated by
+`@wiki-curator` only, end-of-sprint, from those existing sources.
 
 **Read order when consulting the wiki (mandatory):**
 
@@ -28,8 +29,9 @@ only.
 
 - `/specfoundry:wiki-init` — bootstrap or repair the wiki layout (idempotent).
 - `/specfoundry:wiki` — end-of-sprint compilation pass (Mode B).
-- Per-cycle distillation (Mode A) is invoked by the project's TDD orchestrator
-  (e.g. `triad.md` Phase 8.5).
+- Per-cycle source capture is the final step of `/specfoundry:implement` (the
+  implementing session writes the grounded `sources/cycles/<id>.md` dump and
+  queues it `[PENDING]`); the curator never generates a cycle source.
 
 For the full schema, folder map, and operating rules, see
 `docs/wiki/wiki/CLAUDE.md` (auto-loaded by Claude Code when working inside the

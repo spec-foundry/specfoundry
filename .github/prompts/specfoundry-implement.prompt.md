@@ -64,16 +64,22 @@ At REFACTOR, apply:
 - Task stays in **HITL Review** until the user marks it Done after merge.
 - Print: *"Task #{number} is in HITL Review. After merging, run: `/specfoundry-status move {number} Done`"*.
 
-## Wiki distillation gate (mandatory final step)
+## Cycle source capture (mandatory final step)
 
-After the task is marked Done, ask: *"Cycle complete. Run `/specfoundry-wiki` (Mode A) now to distill decisions, patterns, and lessons into `docs/wiki/`? [yes / defer]"*
+After the task is marked Done, the **implementing session itself** writes a grounded cycle-source dump. This session has first-hand context of what was built, what broke, and what was decided — so it, and only it, can capture the cycle without inventing. This is a raw `sources/` capture, **not** a curated wiki write.
 
-- **yes** → invoke `/specfoundry-wiki` with Mode A scope on this cycle's artifacts. Two-pass HITL ensures nothing is written without owner approval of the Pass 1 diff proposal.
-- **defer** → print: *"Wiki distillation deferred. Run `/specfoundry-wiki` later (typically batched end of sprint). The cycle's artifacts remain in `docs/wiki/sources/_pending.md` until compiled."*
+**Hard rules:** MUST NOT write under `docs/wiki/wiki/`; MUST NOT invoke `@wiki-curator` or `/specfoundry-wiki`; every claim MUST be grounded in the real cycle — if a fact has no basis, OMIT it (never infer file paths, keys, or findings).
 
-This gate lives in `/specfoundry-implement` (not in any TDD workflow) because not every cycle runs through `/triad`. The Phase 8.5 distillation hook only fires when triad was the workflow — for `superpowers:test-driven-development` or the option-c self-drive fallback, this is the only distillation trigger the cycle gets. Never silently skip the gate.
+1. If `docs/wiki/` is not initialized, print *"Wiki not initialized; run `/specfoundry-wiki-init` to enable cycle capture."* and skip the rest cleanly — do NOT fail the cycle.
+2. Write `docs/wiki/sources/cycles/<issue-or-PR>-<slug>.md` using the seeded `docs/wiki/sources/cycles/_template.md` shape if present: summary, implementation choices + alternatives, errors & surprises, lessons learned, owner HITL decisions from the REFACTOR gate, public surface touched (interfaces/flows/deps/policies/risks), the verbatim `New issues recommended: [count]` tally with SCOPE-001..006 dispositions, open spec gaps, and a Sources ledger (issue #, CONTRACT-###, REQ-###, commit SHAs, files touched). Empty sections are `(none this cycle)` — never padded with invention.
+3. Append one line under the live-queue marker of `docs/wiki/sources/_pending.md`:
+   ```
+   - YYYY-MM-DD — cycles/<issue-or-PR>-<slug>.md — [PENDING]
+   ```
+   Optionally add `[PENDING] <type> · issue #N · date:` candidate bullets.
+4. Print: *"Cycle <id> captured and queued `[PENDING]`. Compilation `sources/` → `wiki/` is the job of `/specfoundry-wiki` (Mode B), run end-of-sprint."*
 
-`/specfoundry-wiki` is safe to invoke even when `docs/wiki/sources/` has no pending entries — Mode A reports "nothing to distill" rather than failing.
+This capture lives in `/specfoundry-implement` because not every cycle runs through `/triad` and there is no "Phase 8.5" archiving hook — `/specfoundry-implement` is the single, workflow-agnostic producer of `sources/cycles/*.md`. Never silently skip it. The curator is never invoked here; it runs only end-of-sprint via `/specfoundry-wiki` (Mode B), under two-pass HITL, and refuses to run for any cycle with no source archive on disk.
 
 ## Reference
 

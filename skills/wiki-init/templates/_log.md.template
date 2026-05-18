@@ -20,7 +20,7 @@ Every automated run of `@wiki-curator` (Mode A and Mode B) and every `/specfound
 Run types:
 
 - `wiki-init` — bootstrap, repair, or schema-bump from `/specfoundry:wiki-init`.
-- `mode-A` — per-cycle distillation from the TDD orchestrator (e.g. `triad.md` Phase 8.5).
+- `mode-A` — targeted per-cycle distillation against a source archive already written by the `/specfoundry:implement` capture step.
 - `mode-B` — end-of-sprint compilation pass from `/specfoundry:wiki`.
 
 Subject is whichever of these is most informative:

@@ -1,6 +1,6 @@
 ---
 title: Wiki Schema (Karpathy second-brain layout)
-schema_version: 1
+schema_version: 2
 last_updated: __TODAY__
 ---
 
@@ -10,8 +10,8 @@ This file is auto-loaded by Claude Code whenever an agent works inside `docs/wik
 
 The wiki has two halves:
 
-- `sources/` — **append-only**, immutable. Populated by the project's TDD orchestrator (e.g. `triad.md` Phase 8.5 archives cycle reports here) and by owner-decision capture.
-- `wiki/` — curated by `@wiki-curator` under two-pass HITL discipline. Per-cycle distillation (Mode A) and end-of-sprint compilation (Mode B).
+- `sources/` — **append-only**, immutable. Cycle dumps under `sources/cycles/` are written by the implementing session itself (the final step of `/specfoundry:implement`); owner decisions under `sources/decisions/` by owner-decision capture. The curator never writes here.
+- `wiki/` — curated by `@wiki-curator` under two-pass HITL discipline. End-of-sprint compilation (Mode B) and optional targeted per-cycle distillation (Mode A) — both read existing `sources/`, never generate them.
 
 Do not confuse them.
 
@@ -19,10 +19,10 @@ Do not confuse them.
 
 ```
 docs/wiki/
-├── sources/                     # Append-only — Triad / owner populated
-│   ├── cycles/                  # One cycle report per Triad cycle
+├── sources/                     # Append-only — session / owner populated
+│   ├── cycles/                  # _template.md (seed) + one grounded dump per cycle, written by /specfoundry:implement
 │   ├── decisions/               # Owner-decision artefacts captured at HITL gates
-│   └── _pending.md              # Compilation queue (cycles awaiting Mode A / Mode B)
+│   └── _pending.md              # Compilation queue (cycles awaiting Mode B)
 └── wiki/                        # Curated — only @wiki-curator writes here
     ├── CLAUDE.md                # ← this file (schema)
     ├── _hot.md                  # < 500 token briefing — read first
@@ -72,7 +72,7 @@ This order is enforced at the schema layer because `_hot.md` is the only file re
 
 - `/specfoundry:wiki-init` — bootstrap or repair this layout (idempotent).
 - `/specfoundry:wiki` — Mode B compilation pass (end-of-sprint).
-- Mode A — per-cycle distillation, invoked from the TDD orchestrator (e.g. `triad.md` Phase 8.5).
+- Per-cycle source capture — the final step of `/specfoundry:implement` writes the grounded `sources/cycles/<id>.md` dump and queues it `[PENDING]`. Not a curator command; the curator only compiles existing sources.
 
 All three are read-and-propose first, write-only-on-approval. Same shape as the project's REFACTOR gate.
 
