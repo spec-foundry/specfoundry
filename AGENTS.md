@@ -25,6 +25,8 @@ REFACTOR audit MUST end with `New issues recommended: [count]` — target 0. Eve
 
 `/specfoundry:wiki`, `/specfoundry:wiki-init`, and the wiki-curator agent enforce: (1) read + propose diff, (2) HITL gate, (3) apply only the approved diff. Never combine. The only carve-out is flipping `[PENDING] → [COMPILED]` markers on existing lines of `docs/wiki/sources/_pending.md`.
 
+This gate applies to **curated** writes under `docs/wiki/wiki/`. It does **not** apply to the raw cycle-source capture: the final step of `/specfoundry:implement` writes a grounded `docs/wiki/sources/cycles/<id>.md` dump and appends its `[PENDING]` line — an append-only `sources/` write, by the implementing session, no HITL. The curator never produces a cycle source and refuses (hard pre-Pass-1 abort) to distil any cycle that has no source archive on disk — this is the structural guarantee against confabulation.
+
 ### Never invent facts
 
 If you cannot point to a source — cycle report under `docs/wiki/sources/`, EARS REQ-###, CONTRACT-### in published receipt, file in the codebase, or documented spec — do not write it. Flag the gap. The `/specfoundry:specify` → `/specfoundry:contract` route exists so gaps re-enter the pipeline as requirements, not invented behaviour.

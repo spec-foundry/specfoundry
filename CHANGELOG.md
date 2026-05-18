@@ -2,6 +2,23 @@
 
 All notable changes to specfoundry are documented here. The format is loosely [Keep a Changelog](https://keepachangelog.com/en/1.1.0/); the project follows [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.3.0] — 2026-05-18
+
+### Fixed — wiki cycle sources had no producer (curator confabulation)
+
+`@wiki-curator` (Mode A/B) consumes `docs/wiki/sources/cycles/<id>.md` archives, but nothing in specfoundry ever wrote them: `wiki-init` explicitly refused ("Triad archiving's job"), the curator is forbidden to write `sources/`, and the assumed "triad Phase 8.5" Mode-A hook does not exist in specfoundry (and does not fire on the `superpowers`/self-drive paths). A contextless curator invoked on a sourceless cycle fabricated file paths, keys, and findings — only the two-pass HITL gate prevented bad commits.
+
+The fix makes the **implementing session itself** the single, workflow-agnostic producer of cycle sources:
+
+- **`/specfoundry:implement` final step** is now a mandatory *cycle source capture*: the session writes a grounded `docs/wiki/sources/cycles/<id>-<slug>.md` dump (insights, errors, lessons, implementation choices, owner HITL decisions, REFACTOR tally, public surface touched, spec gaps, a Sources ledger) and appends a `[PENDING]` line to `_pending.md`. It never touches `docs/wiki/wiki/`, never invokes the curator, and is grounded by construction (the writer was present for the cycle).
+- **`/specfoundry:wiki` hard pre-Pass-1 guard:** a cycle/PR-scoped invocation aborts when no source archive exists, instead of letting the curator distil from thin context.
+- **`@wiki-curator` source-existence clamp (§3a):** Mode A stops with `SOURCE MISSING`; Mode B skips sourceless `[PENDING]` entries under a dedicated heading. Reconstructing a cycle from the diff, transcript, `_log.md`, or inference is now explicitly forbidden.
+- **New seeded template** `docs/wiki/sources/cycles/_template.md` (the grounded dump shape, aligned to curator candidate-detection) — wired into `wiki-init`.
+- **Wiki schema `v1 → v2`.** `/specfoundry:wiki-init` proposes the new template plus the reworded `CLAUDE.md` / `_pending.md` / `_log.md` / root-CLAUDE.md blocks as a `schema-bump v1→v2` migration; owner-edited files are never overwritten.
+- **Consistency sweep:** every "triad Phase 8.5 Mode-A hook" / "TDD orchestrator populates sources" reference across README, AGENTS.md, command wrappers, Copilot prompts, and seeded templates replaced with the session-writes-the-source model. The stale Copilot `wiki-init` input hint (`'agent'`/`'orchestrator'` modes) realigned to the canonical arguments.
+
+This is a backward-compatible behavior fix: no slash-command namespace change.
+
 ## [1.2.0] — 2026-05-11
 
 ### Changed — **BREAKING**: project renamed `specflow` → `specfoundry`

@@ -356,7 +356,7 @@ The curator MAY *propose* promotion in a Mode B diff. The curator may NEVER appl
 The full Mode B sequence the curator walks in order. Run this checklist literally; do not skip steps.
 
 - [ ] **1. Load the full wiki tree.** Read every file under `docs/wiki/wiki/`.
-- [ ] **2. Process the pending queue.** Read `docs/wiki/sources/_pending.md`. For every `[PENDING]` entry, run Mode A candidate-detection on the named source artefact and add its diffs to this Mode B proposal. Each processed line gets flipped to `[COMPILED — YYYY-MM-DD by mode-B]` (§9.1).
+- [ ] **2. Process the pending queue.** Read `docs/wiki/sources/_pending.md`. For every `[PENDING]` entry, apply the §9.1a source-existence clamp first. If the named source exists with grounded content, run Mode A candidate-detection on it, add its diffs to this Mode B proposal, and flip the line to `[COMPILED — YYYY-MM-DD by mode-B]` (§9.1). If it is missing/empty, do NOT flip and do NOT fabricate — list it under `### Sourceless pending (skipped — needs capture)`.
 - [ ] **3. Cross-link integrity.** Every relative link resolves. Report broken links and orphaned pages (§7).
 - [ ] **4. Stale detection.** Any file with `last_updated` > 90 days where the domain has had cycles since (§6).
 - [ ] **5. Confidence drift — promotions.** Any `low`-confidence file validated by 2+ subsequent cycles → propose `low → medium`. Any `medium` file with multiple supporting cycles → propose `medium → high` (owner-only).
@@ -400,13 +400,38 @@ Statuses:
 - `[COMPILED — YYYY-MM-DD by mode-B]` — distilled by end-of-sprint Mode B.
 - `[SKIPPED — YYYY-MM-DD <reason>]` — explicitly excluded by the owner.
 
-**Curator's permitted mutation.** The curator may **only** flip status markers on existing lines. It may not add lines (the TDD orchestrator does that), delete lines, or reorder lines. This is the single carve-out for `sources/` writes.
+**Curator's permitted mutation.** The curator may **only** flip status markers on existing lines. It may not add lines (the implementing session's `/specfoundry:implement` capture step does that — see §9.1a), delete lines, or reorder lines. This is the single carve-out for `sources/` writes.
 
 **Mode A read.** Mode A reads its own cycle's line and confirms `[PENDING]` before proceeding. Missing line → abort and surface to the orchestrator.
 
 **Mode B read.** Mode B reads the full file as the **first** step (after loading the wiki tree) and processes every `[PENDING]` entry before walking the lint checklist.
 
 **Backlog warning.** If `[PENDING]` count exceeds 10, surface a warning in `_hot.md` health.
+
+### 9.1a Who produces `sources/`, and the source-existence clamp
+
+`docs/wiki/sources/cycles/<id>-<slug>.md` is written by the **implementing
+session itself** — the mandatory final capture step of `/specfoundry:implement`
+— immediately after a cycle is marked Done. That session has first-hand context
+of the cycle; the curator does not. There is no "Phase 8.5" hook, and the
+capture is workflow-agnostic (it fires whether the cycle ran through `/triad`,
+`superpowers:test-driven-development`, or self-drive). The same step appends the
+`[PENDING]` line to `_pending.md`.
+
+**The clamp (non-negotiable, both modes).** Before any candidate detection, the
+required source must exist on disk with grounded content (a real Summary and a
+real Sources ledger — not an unfilled template, not empty):
+
+- **Mode A** — the named cycle archive. If absent/empty → STOP, emit
+  `SOURCE MISSING: <path> not found (or empty). Refusing to distill.`, do not
+  proceed.
+- **Mode B** — each `[PENDING]` entry's file. If absent/empty → do NOT flip its
+  marker, do NOT fabricate its diffs; list it under
+  `### Sourceless pending (skipped — needs capture)` and continue the pass.
+
+Reconstructing a cycle from the git diff, the conversation, `_log.md`, or
+inference is **forbidden** — it produces plausible fiction. The only legitimate
+input for a cycle's curated pages is its grounded source archive.
 
 ### 9.2 `docs/wiki/wiki/_log.md` — append-only audit trail
 

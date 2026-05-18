@@ -74,5 +74,5 @@ After writes, output a summary:
 
 - `/specfoundry:wiki-init` is read-and-propose first, write-only-on-approval. Same shape as `/specfoundry:wiki` and the project's REFACTOR gate.
 - This command never commits. Commits are the owner's call after the diff is applied.
-- After bootstrap, per-cycle distillation runs through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and end-of-sprint compilation runs through `/specfoundry:wiki`.
+- After bootstrap, each cycle's grounded source dump is written by the final step of `/specfoundry:implement` (queued `[PENDING]`); end-of-sprint compilation runs through `/specfoundry:wiki` (Mode B).
 - Re-running on an already-bootstrapped wiki is the canonical way to pick up a newer schema version when this plugin updates.

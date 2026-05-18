@@ -1,6 +1,6 @@
 # Compilation Queue — `_pending.md`
 
-This file coordinates per-cycle distillation (Mode A) with end-of-sprint compilation (Mode B). It is the bridge between `sources/` (where Triad archives cycle reports) and `wiki/` (where `@wiki-curator` writes curated pages).
+This file is the bridge between `sources/` (where the implementing session archives a grounded cycle dump as the final step of `/specfoundry:implement`) and `wiki/` (where `@wiki-curator` writes curated pages, end-of-sprint, via Mode B). Every cycle's dump is queued here `[PENDING]` until a compilation pass consumes it.
 
 ## Format
 
@@ -19,7 +19,7 @@ Status values:
 
 ## Who writes here
 
-- **TDD orchestrator (e.g. `triad.md` Phase 8.5):** appends a `[PENDING]` line every time it archives a cycle report under `sources/cycles/` or an owner decision under `sources/decisions/`.
+- **The implementing session (`/specfoundry:implement` final capture step):** writes the grounded `sources/cycles/<id>-<slug>.md` dump and appends its `[PENDING]` line. This is the sole, workflow-agnostic producer of cycle sources — it fires whether the cycle ran through `/triad`, `superpowers:test-driven-development`, or self-drive. Owner-decision capture appends `[PENDING]` lines for `sources/decisions/` artefacts the same way.
 - **`@wiki-curator` (Mode A):** flips a `[PENDING]` line to `[COMPILED — ... by mode-A]` after writing the corresponding curated diffs. This is the **only** mutation the curator is permitted to make in `sources/` — and it touches only this file's status markers, nothing else.
 - **`@wiki-curator` (Mode B):** processes any remaining `[PENDING]` entries before walking the compilation checklist; flips them to `[COMPILED — ... by mode-B]`.
 

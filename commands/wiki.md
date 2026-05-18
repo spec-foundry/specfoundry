@@ -12,7 +12,13 @@ The input is: $ARGUMENTS
 
 Run this command end-of-sprint, after a batch of related Triad cycles, or whenever the wiki feels drifted. In plain language, it asks the curator: *"What's missing? What's stale? What's contradicted? What deserves a confidence promotion or demotion?"* — the Karpathy LLM-Wiki "linting" pass.
 
-Per-cycle distillation (Mode A) is wired through the project's TDD orchestrator (e.g. a `triad.md` Phase 8.5 step in projects that use a Triad workflow) and is **not** the job of this command. `/specfoundry:wiki` is purely the Mode B / compilation entry point.
+Per-cycle source capture is **not** the job of this command. Each cycle's
+grounded source dump (`docs/wiki/sources/cycles/<id>.md`) is written by the
+implementing session itself as the final step of `/specfoundry:implement`.
+`/specfoundry:wiki` is purely the Mode B / compilation entry point: it reads the
+sources that step produced and compiles them into `docs/wiki/wiki/`. It never
+generates a cycle source, and it refuses to run for a cycle that has no source
+archive (see §3).
 
 ## 2. User Input
 
@@ -30,6 +36,12 @@ Per-cycle distillation (Mode A) is wired through the project's TDD orchestrator 
 - `--scope risks` → limit to threat-model / known-risk register. Mitigation completeness (current/planned/residual all present), `status: open` entries, lifecycle transitions, severity × likelihood calibration.
 - `--scope glossary` → limit to glossary. Jargon-loops, duplicate definitions, over-referenced terms without a primer.
 - `--scope lessons` → limit to lessons. Duplicate H2s, contradicted lessons, missing rationale.
+
+- **a cycle / PR / issue identifier** (a bare number, `#N`, `PR-N`, or text that
+  scopes the run to one cycle — e.g. a leftover `Mode A` request for a single
+  cycle) → a **targeted distillation** request. This path is guarded in §3: it
+  runs only if that cycle's source archive already exists on disk. The curator
+  never generates the source.
 
 Any other `$ARGUMENTS` value → echo the help block (the bullet list above) and exit cleanly without invoking the curator.
 
@@ -50,7 +62,26 @@ Before invoking the curator:
 
    Then exit cleanly.
 
-4. If everything exists, continue to Execution.
+4. **Sourceless-cycle guard (hard pre-Pass-1 abort).** If `$ARGUMENTS` scopes
+   the run to a specific cycle / PR / issue (per §2), resolve the expected
+   source path `docs/wiki/sources/cycles/<id>-*.md`. If **no** matching file
+   exists, ABORT — do not invoke the curator, do not enter Pass 1:
+
+   *"No source archive for cycle `<id>`. Write the grounded
+   `docs/wiki/sources/cycles/<id>-<slug>.md` dump first — it is produced by the
+   final step of `/specfoundry:implement`, not by this command — or wait for the
+   end-of-sprint Mode B pass. The curator must never distill a cycle from thin
+   context."*
+
+   This guard exists because a contextless curator with no source will
+   fabricate file paths, keys, and findings. The two-pass HITL gate is the last
+   line of defence; this precondition is the first — it ensures the curator is
+   never even asked to distill a cycle that has no source artifact on disk. A
+   full compilation pass (empty `$ARGUMENTS` or `--scope`) is exempt: it
+   processes whatever `[PENDING]` sources exist and is a no-op when there are
+   none.
+
+5. If everything exists, continue to Execution.
 
 ## 4. Execution
 
@@ -104,4 +135,4 @@ Handle each explicitly:
 
 - `/specfoundry:wiki` is read-and-propose first, write-only-on-approval. Same shape as the REFACTOR gate.
 - The curator never commits. Commits are the owner's call after the diff is applied.
-- For per-cycle distillation (Mode A), see your project's TDD orchestrator integration; this command is the compilation-pass entry point only.
+- Per-cycle source capture is the final step of `/specfoundry:implement` (the implementing session writes `docs/wiki/sources/cycles/<id>.md` and queues it `[PENDING]`). This command is the compilation-pass entry point only — it reads those sources, never generates them.

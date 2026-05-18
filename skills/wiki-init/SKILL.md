@@ -20,7 +20,15 @@ It never writes to the specfoundry plugin itself.
 
 ## Current schema version
 
-`schema_version: 1` (this plugin's shipped layout)
+`schema_version: 2` (this plugin's shipped layout)
+
+> **v1 → v2.** Adds the seeded `docs/wiki/sources/cycles/_template.md` (the
+> grounded cycle-source dump shape, written by the `/specfoundry:implement`
+> capture step) and rewords the seeded `wiki/CLAUDE.md`, `_pending.md`,
+> `_log.md`, and root-CLAUDE.md blocks to the *session-writes-the-source*
+> model (the dead "triad Phase 8.5 Mode-A hook" is removed). A re-run on a v1
+> project proposes these as a `schema-bump v1→v2` migration; owner-edited files
+> are surfaced for manual review, never overwritten.
 
 The schema version is recorded in the YAML frontmatter of `docs/wiki/wiki/CLAUDE.md`. Any future change to the wiki layout, control-file formats, or root CLAUDE.md block bumps this number and triggers a migration proposal on next `/specfoundry:wiki-init` run.
 
@@ -32,7 +40,7 @@ The command does not enforce these — this skill body is the enforcement layer.
    - `docs/wiki/**` in the target project (any new file or seeded template).
    - The target project's root `CLAUDE.md` (only between the marker comments — see §6).
 2. **Never overwrite owner content.** Existing files in `docs/wiki/wiki/` are never overwritten unless they exactly match a previously-shipped seed and a schema bump explicitly migrates them. Owner-edited content always wins.
-3. **Source files are off-limits.** `docs/wiki/sources/cycles/*.md` and `docs/wiki/sources/decisions/*.md` are populated by Triad archiving, not by this skill. Only `docs/wiki/sources/_pending.md` is seeded here.
+3. **Source content is off-limits; source *templates* are seeded.** Actual cycle dumps `docs/wiki/sources/cycles/<id>-<slug>.md` are written by the implementing session (final step of `/specfoundry:implement`); `docs/wiki/sources/decisions/*.md` by owner-decision capture. This skill never writes a cycle or decision *record*. It does seed two scaffolding files under `sources/`: `docs/wiki/sources/_pending.md` (the queue) and `docs/wiki/sources/cycles/_template.md` (the dump shape the capture step fills). Those two are the only `sources/` writes this skill makes.
 4. **Read-only Bash.** Allowed: `mkdir -p`, `tree`, `ls`, `find`, `git status`, `git log`, `grep`, `wc`. Forbidden: `git commit`, `git push`, `git add`, `rm`, `mv`, anything that mutates beyond the explicit writes in §6.
 
 If a write outside scope is attempted, STOP and surface the violation: `BOUNDARY VIOLATION: requested write to <path>; refused.`
@@ -53,7 +61,7 @@ Walk the target project and answer:
 2. **Wiki state.** Does `docs/wiki/` exist? Inventory:
    - Directories present: `sources/`, `sources/cycles/`, `sources/decisions/`, `wiki/`, `wiki/decisions/`, `wiki/domains/`, `wiki/patterns/`, `wiki/interfaces/`, `wiki/flows/`, `wiki/runbooks/`, `wiki/dependencies/`, `wiki/policies/`, `wiki/risks/`.
    - Control files present: `sources/_pending.md`, `wiki/_log.md`, `wiki/_hot.md`, `wiki/index.md`, `wiki/glossary.md`, `wiki/lessons.md`, `wiki/CLAUDE.md`.
-   - Templates present: `wiki/decisions/_template.md`, `wiki/domains/_template.md`, `wiki/patterns/_template.md`, `wiki/interfaces/_template.md`, `wiki/flows/_template.md`, `wiki/runbooks/_template.md`, `wiki/dependencies/_template.md`, `wiki/policies/_template.md`, `wiki/risks/_template.md`.
+   - Templates present: `sources/cycles/_template.md`, `wiki/decisions/_template.md`, `wiki/domains/_template.md`, `wiki/patterns/_template.md`, `wiki/interfaces/_template.md`, `wiki/flows/_template.md`, `wiki/runbooks/_template.md`, `wiki/dependencies/_template.md`, `wiki/policies/_template.md`, `wiki/risks/_template.md`.
 3. **Schema version.** If `wiki/CLAUDE.md` exists, read its frontmatter `schema_version`. Compare to target.
 4. **Root CLAUDE.md state.** Is there a `CLAUDE.md` at the project root? Does it already contain the markers `<!-- specfoundry:wiki-policies:start -->` / `<!-- specfoundry:wiki-policies:end -->`? If yes, is the content between them at the current shipped block?
 5. **User-edited content.** For each present seed file, read it and compare to the shipped seed content. If it diverges (more than whitespace), mark as **owner-edited — preserve**.
@@ -87,6 +95,7 @@ N
 | Path | Purpose | Source |
 | --- | --- | --- |
 | `docs/wiki/sources/_pending.md` | Compilation queue | template |
+| `docs/wiki/sources/cycles/_template.md` | Cycle-source dump shape | template |
 | ... | ... | ... |
 
 ### Files to update
@@ -104,7 +113,7 @@ N
 
 ### Boundaries respected
 - All proposed paths begin with `docs/wiki/` or are the project root `CLAUDE.md`. ✓
-- No writes proposed to `docs/wiki/sources/cycles/` or `docs/wiki/sources/decisions/` (Triad-owned). ✓
+- `sources/` writes limited to `_pending.md` and `sources/cycles/_template.md`. No cycle or decision *records* written (implementing-session / owner-decision-owned). ✓
 
 ### Questions for owner (OWNER DECISIONS)
 - [Anything ambiguous, e.g., a divergence in an existing seed file]
@@ -124,7 +133,8 @@ On approval (or modified approval), perform writes in this order. Each write is 
    - `index.md.template` → `docs/wiki/wiki/index.md`
    - `glossary.md.template` → `docs/wiki/wiki/glossary.md`
    - `lessons.md.template` → `docs/wiki/wiki/lessons.md`
-3. **Seed templates** (the per-type wiki templates):
+3. **Seed templates**:
+   - `cycles-_template.md` → `docs/wiki/sources/cycles/_template.md` (the grounded cycle-source dump shape; the only `sources/` template — filled by the `/specfoundry:implement` capture step, never by the curator)
    - `decisions-_template.md` → `docs/wiki/wiki/decisions/_template.md`
    - `domains-_template.md` → `docs/wiki/wiki/domains/_template.md`
    - `patterns-_template.md` → `docs/wiki/wiki/patterns/_template.md`
@@ -171,7 +181,7 @@ Schema version: <N>
 [amended (block updated) | amended (block appended) | skipped (--no-root-amend)]
 
 ### Next steps
-- Per-cycle distillation runs through the project's TDD orchestrator (e.g. triad.md Phase 8.5).
+- Per-cycle source capture is the final step of `/specfoundry:implement` (the implementing session writes `docs/wiki/sources/cycles/<id>.md` and queues it `[PENDING]`). No separate orchestrator hook is required.
 - Run `/specfoundry:wiki` end-of-sprint to compile the first batch of cycles.
 - Stage and commit the new files when ready — `/specfoundry:wiki-init` does not commit.
 ```

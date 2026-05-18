@@ -13,7 +13,8 @@ Full compilation pass (Mode B) over `docs/wiki/wiki/` — produces a diff propos
 ## Preconditions
 
 1. Confirm `docs/wiki/wiki/` exists. If not, STOP — *"⚠ Wiki not initialized. Run `/specfoundry-wiki-init` first."*
-2. Switch to the **wiki-curator** custom agent (`.github/agents/wiki-curator.agent.md`) before starting. If you cannot switch, surface the boundary rules from `#file:agents/wiki-curator.md` and `#file:skills/wiki-curating/SKILL.md` explicitly before any action.
+2. **Sourceless-cycle guard (hard pre-Pass-1 abort).** If `${input:scope}` scopes the run to a specific cycle / PR / issue (a bare number, `#N`, `PR-N`, or a leftover single-cycle `Mode A` request), resolve `docs/wiki/sources/cycles/<id>-*.md`. If no matching file exists, ABORT — do not switch to the curator, do not enter Pass 1: *"No source archive for cycle `<id>`. Write the grounded `docs/wiki/sources/cycles/<id>-<slug>.md` dump first — it is produced by the final step of `/specfoundry-implement`, not by this command — or wait for the end-of-sprint Mode B pass. The curator must never distill a cycle from thin context."* A full pass (default scope or a category `--scope`) is exempt — it processes whatever `[PENDING]` sources exist and is a no-op when there are none.
+3. Switch to the **wiki-curator** custom agent (`.github/agents/wiki-curator.agent.md`) before starting. If you cannot switch, surface the boundary rules from `#file:agents/wiki-curator.md` and `#file:skills/wiki-curating/SKILL.md` explicitly before any action.
 
 ## Procedure
 

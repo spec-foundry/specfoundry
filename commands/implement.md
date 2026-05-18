@@ -77,24 +77,58 @@ Before running:
    - Print: "Task #{number} is in HITL Review. After merging, run:
      `/specfoundry:status move {number} Done`"
 
-9. Wiki distillation gate (mandatory final step — runs regardless of TDD workflow):
-   After the task is marked Done, ask:
-   "Cycle complete. Run `/specfoundry:wiki` (Mode A) now to distill decisions, patterns,
-   and lessons from this cycle into `docs/wiki/`? [yes / defer]"
+9. Cycle source capture (mandatory final step — runs regardless of TDD workflow):
 
-   - **yes** → invoke `/specfoundry:wiki` with Mode A scope on this cycle's artifacts.
-     The wiki run is two-pass HITL — nothing is written to `docs/wiki/wiki/` without
-     owner approval of the Pass 1 diff proposal.
-   - **defer** → print: "Wiki distillation deferred. Run `/specfoundry:wiki` later
-     (typically batched end of sprint). The cycle's artifacts remain in
-     `docs/wiki/sources/_pending.md` until compiled."
+   After the task is marked Done, the **implementing session itself** writes a
+   grounded cycle-source dump. This session has first-hand context of what was
+   actually built, what broke, and what was decided — so it, and only it, can
+   capture the cycle without inventing. This step is a raw `sources/` capture,
+   NOT a curated wiki write.
 
-   This gate lives in `/specfoundry:implement` (not in any specific TDD workflow)
-   because not every cycle runs through `/triad`. The triad-only Phase 8.5
-   distillation hook does not fire for `superpowers:test-driven-development` or
-   other TDD paths — so `/specfoundry:implement` owns the trigger as the universal
-   final gate. Never silently skip this step. The TDD cycle is incomplete until
-   the wiki gate has been offered.
+   **Hard rules for this step:**
+   - It MUST NOT write anywhere under `docs/wiki/wiki/`.
+   - It MUST NOT invoke `@wiki-curator` or `/specfoundry:wiki`.
+   - Every claim MUST be grounded in this session's real facts. If a fact has no
+     basis in the cycle, OMIT it. Never infer file paths, keys, or findings.
 
-   Note: `/specfoundry:wiki` is safe to invoke even when `docs/wiki/sources/` has no
-   new pending entries — Mode A reports "nothing to distill" rather than failing.
+   Procedure:
+
+   a. If `docs/wiki/` is not initialized, print one line — *"Wiki not
+      initialized; run `/specfoundry:wiki-init` to enable cycle capture."* —
+      then skip (a) the rest of this step cleanly. Do NOT fail the cycle.
+
+   b. Write `docs/wiki/sources/cycles/<issue-or-PR>-<slug>.md`. Use the seeded
+      `docs/wiki/sources/cycles/_template.md` shape if present. Fill it from the
+      real cycle: summary, implementation choices + alternatives, errors &
+      surprises, lessons learned, owner HITL decisions from the REFACTOR gate,
+      public surface touched (interfaces/flows/deps/policies/risks), the
+      verbatim `New issues recommended: [count]` audit tally with SCOPE-001..006
+      dispositions, open spec gaps, and a Sources ledger (issue #, CONTRACT-###,
+      REQ-###, commit SHAs, files touched). Sections with nothing to report are
+      written `(none this cycle)` — never padded with invention.
+
+   c. Append one line to `docs/wiki/sources/_pending.md` under the live-queue
+      marker:
+
+      ```
+      - YYYY-MM-DD — cycles/<issue-or-PR>-<slug>.md — [PENDING]
+      ```
+
+      Optionally add inline candidate bullets the curator can act on later, of
+      the form `[PENDING] <type> · issue #N · date:` (e.g.
+      `[PENDING] ADR · issue #49 · 2026-05-18: chose Zustand over Redux`).
+
+   d. Print: *"Cycle <id> captured to `docs/wiki/sources/cycles/<id>-<slug>.md`
+      and queued `[PENDING]`. Compilation `sources/` → `wiki/` is the job of
+      `/specfoundry:wiki` (Mode B), run end-of-sprint."*
+
+   This capture lives in `/specfoundry:implement` (not in any specific TDD
+   workflow) because not every cycle runs through `/triad`, and there is no
+   "Phase 8.5" archiving hook — `/specfoundry:implement` is the single,
+   workflow-agnostic producer of `sources/cycles/*.md`. Never silently skip it.
+   The cycle is incomplete until the source dump exists and is queued.
+
+   The curator is never invoked here. It runs only end-of-sprint via
+   `/specfoundry:wiki` (Mode B), under two-pass HITL, against the sources this
+   step produced — and it refuses to run for any cycle that has no source
+   archive on disk.
